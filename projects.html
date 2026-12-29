@@ -2692,10 +2692,18 @@ if(q&&d&&!d.value)d.value=(window.__lang==='en'?'I would like to request the fil
 </script>
 
 <script>
-/* merged header: transparent over hero, solid on scroll */
+/* merged header: transparent until the hero bottom edge passes under the header, then solid/normal */
 (function(){var h=document.querySelector('header');if(!h)return;
-function f(){h.classList.toggle('scrolled',window.scrollY>40);}
-window.addEventListener('scroll',f,{passive:true});f();})();
+var hero=document.querySelector('section.hero');
+function f(){
+  if(!hero){h.classList.add('scrolled');return;}
+  var heroBottom=hero.getBoundingClientRect().bottom;
+  var headerBottom=h.getBoundingClientRect().bottom;
+  h.classList.toggle('scrolled',heroBottom<=headerBottom);
+}
+window.addEventListener('scroll',f,{passive:true});
+window.addEventListener('resize',f,{passive:true});
+f();})();
 </script>
 </body>
 </html>
