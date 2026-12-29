@@ -1999,7 +1999,7 @@ section.hero .hero-btns .btn{font-size:18px;min-height:62px;padding:17px 42px}
   html[dir="ltr"] section.hero h1{font-size:min(56px,14.2vw);line-height:1.08}
   html[dir="ltr"] section.hero h1 .hero-symbol{inset-inline-start:-.34em;width:.28em;height:.28em}
   section.hero p{font-size:19.5px;line-height:1.7;max-width:100%}
-  section.hero .hero-btns{margin-top:26px;width:100%}
+  section.hero .hero-btns{margin-top:26px;width:100%;transform:translateY(20px)}
   section.hero .hero-btns .btn{font-size:16px;min-height:58px;padding:15px 10px}
 }
 @media(max-width:380px){
@@ -2008,7 +2008,6 @@ section.hero .hero-btns .btn{font-size:18px;min-height:62px;padding:17px 42px}
 }
 
 /* desktop only: New Pool positions — logo+menu start, tools end, title mid-start, proof bottom-end, CTA bottom-start. Mobile untouched */
-.hero-proof{display:none}
 @media(min-width:1021px){
   body:has(>section.hero) header .header-in{justify-content:flex-start;gap:24px}
   body:has(>section.hero) header .wrap{max-width:none;padding:0 56px}
@@ -2029,11 +2028,7 @@ section.hero .hero-btns .btn{font-size:18px;min-height:62px;padding:17px 42px}
   section.hero p{font-size:20px;max-width:540px}
   section.hero .hero-btns{margin-top:auto;justify-content:flex-start}
   section.hero .hero-btns .btn{border-radius:999px;min-height:58px;padding:16px 38px;font-size:16.5px}
-  .hero-proof{display:flex;gap:52px;position:absolute;z-index:3;bottom:78px;inset-inline-end:56px;color:#fff;text-shadow:0 1px 3px rgba(46,51,59,.9),0 2px 18px rgba(46,51,59,.75)}
-  .hero-proof .hp-num{font-size:44px;font-weight:800;line-height:1;direction:ltr;text-align:end}
-  .hero-proof .hp-num em{color:#F28C28;font-style:normal}
-  .hero-proof .hp-lbl{font-size:14.5px;font-weight:700;margin-top:8px;text-align:end}
-}
+        }
 </style>
 </head>
 <body>
@@ -2097,7 +2092,6 @@ section.hero .hero-btns .btn{font-size:18px;min-height:62px;padding:17px 42px}
       <a class="btn btn-ghost" href="projects.html">تعرّف على مشاريعنا <span class="btn-arrow" aria-hidden="true">←</span></a>
     </div>
   </div>
-    <div class="hero-proof" aria-hidden="true"><div><div class="hp-num"><em>+</em>850</div><div class="hp-lbl">مشروع منجز</div></div><div><div class="hp-num"><em>+</em>20</div><div class="hp-lbl">عاماً من الخبرة</div></div></div>
 </div></section>
 
 <!-- TODO(عميل): الأرقام من السورس 850+/21/ISO — تحتاج تأكيدًا مقابل أرقام الموقع الحي -->
