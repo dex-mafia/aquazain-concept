@@ -1061,6 +1061,62 @@ header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .tender-card.cta h3,.tender-card.cta p,.tender-card:last-child h3,.tender-card:last-child p{color:#2E333B!important}
 @media(max-width:760px){.card.step{padding:24px 14px 22px;border-radius:16px}}
 </style>
+<style>
+/* ===== Mobile hero final: copy lower, compact side-by-side buttons,
+   five services in ONE transparent row. Desktop untouched. ===== */
+@media(max-width:760px){
+  body .hero .wrap{padding:104px 20px 26px!important}
+  body .hero .hero-btns{
+    display:grid!important;grid-template-columns:1fr 1fr!important;
+    gap:10px!important;margin-top:18px!important;max-width:340px
+  }
+  body .hero .hero-btns .btn{
+    width:100%!important;min-width:0!important;min-height:44px!important;
+    padding:10px 8px!important;font-size:13px!important;line-height:1.3!important;
+    justify-content:center!important;text-align:center!important;white-space:nowrap!important;
+    border-radius:10px!important
+  }
+  html[dir="ltr"] body .hero .hero-btns{max-width:352px}
+  html[dir="ltr"] body .hero .hero-btns .btn{font-size:11.5px!important;padding:10px 6px!important}
+  body .hero .hero-services{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    width:calc(100% - 16px)!important;padding:2px 0 6px!important;margin:6px auto 12px!important;
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important
+  }
+  body .hero .hs-item{
+    grid-column:auto!important;min-width:0!important;gap:3px!important;
+    padding:4px 2px 3px!important;font-size:10.5px!important;line-height:1.35!important
+  }
+  html[dir="ltr"] body .hero .hs-item{font-size:9.5px!important}
+  body .hero .hs-item svg{width:20px!important;height:20px!important}
+  body .hero .hs-item span{min-height:2.7em!important;overflow-wrap:anywhere}
+  body .hero .hs-item+.hs-item::before{top:10%;bottom:16%}
+}
+@media(max-width:380px){
+  body .hero .wrap{padding-top:92px!important}
+  body .hero .hero-btns{max-width:322px;gap:8px!important}
+  body .hero .hero-btns .btn{font-size:12.5px!important;min-height:42px!important}
+  html[dir="ltr"] body .hero .hero-btns .btn{font-size:11px!important}
+  body .hero .hs-item{font-size:10px!important}
+  html[dir="ltr"] body .hero .hs-item{font-size:9px!important}
+  body .hero .hs-item svg{width:19px!important;height:19px!important}
+}
+/* ===== Scroll reveal slowed so the motion is clearly seen while scrolling ===== */
+.reveal{transition-duration:1.35s!important}
+.studio-shell.reveal .ctrl,.studio-shell.reveal .preview{transition-duration:1.25s!important}
+.rv-panels.in .tab-panel.active>*{animation-duration:1.2s!important}
+.rv-panels.in .tab-panel.active>*:nth-child(2){animation-delay:.22s!important}
+.carousel-wrap.reveal.in .gal-item,.carousel-wrap.reveal.in .person{animation-duration:1.15s!important}
+.carousel-wrap.reveal.in .gal-item:nth-child(2),.carousel-wrap.reveal.in .person:nth-child(2){animation-delay:.16s!important}
+.carousel-wrap.reveal.in .gal-item:nth-child(3),.carousel-wrap.reveal.in .person:nth-child(3){animation-delay:.32s!important}
+.carousel-wrap.reveal.in .gal-item:nth-child(4),.carousel-wrap.reveal.in .person:nth-child(4){animation-delay:.48s!important}
+.head.reveal .eb{transition-duration:1.4s!important}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.studio-shell.reveal .ctrl,.studio-shell.reveal .preview{transition:none!important}
+  .rv-panels.in .tab-panel.active>*,.carousel-wrap.reveal.in .gal-item,.carousel-wrap.reveal.in .person{animation:none!important}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
@@ -1605,15 +1661,15 @@ function rvArm(sel,variant,step){
   });
 }
 rvArm('.head.reveal','rv-up');
-rvArm('.grid4>.reveal,.grid3>.reveal,.grid2>.reveal','rv-up',.07);
+rvArm('.grid4>.reveal,.grid3>.reveal,.grid2>.reveal','rv-up',.16);
 rvArm('.film.reveal,.studio-shell.reveal,.carousel-wrap.reveal,.marquee.reveal','rv-zoom');
 rvArm('#contactForm.reveal','rv-end');
 rvArm('#visitForm.reveal','rv-up');
-rvArm('.stat','rv-up',.1);
+rvArm('.stat','rv-up',.18);
 rvArm('.tabs,.filters,.film-tabs','rv-up');
-rvArm('#projGrid .proj','rv-up',.07);
-rvArm('#contact .grid2 .card.step','rv-up',.07);
-rvArm('footer .cols>div','rv-up',.09);
+rvArm('#projGrid .proj','rv-up',.16);
+rvArm('#contact .grid2 .card.step','rv-up',.16);
+rvArm('footer .cols>div','rv-up',.18);
 $$('#svcTabs,#specTabs').forEach(el=>el.classList.add('rv-panels'));
 /* animated counters + reveal observer */
 function rvShow(el){
@@ -1624,7 +1680,7 @@ function rvShow(el){
     const t0=performance.now();
     (function tick(t){const p=Math.min(1,(t-t0)/1600);n.textContent=Math.round(target*(1-Math.pow(1-p,3)));
       if(p<1)requestAnimationFrame(tick)})(t0);});
-  setTimeout(()=>{el.style.transitionDelay='0s';el.style.willChange='auto';},1600);
+  setTimeout(()=>{el.style.transitionDelay='0s';el.style.willChange='auto';},2400);
 }
 if(rvReduce||!('IntersectionObserver' in window)){
   $$('.reveal,.stats-band,.rv-panels').forEach(rvShow);
@@ -1633,7 +1689,7 @@ if(rvReduce||!('IntersectionObserver' in window)){
     if(!e.isIntersecting)return;
     rvShow(e.target);
     io.unobserve(e.target);
-  }),{threshold:.04,rootMargin:'0px 0px 12% 0px'});
+  }),{threshold:.08,rootMargin:'0px 0px -8% 0px'});
   $$('.reveal,.stats-band,.rv-panels').forEach(el=>io.observe(el));
 }
 /* tabs */
