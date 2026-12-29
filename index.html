@@ -1253,6 +1253,7 @@ html[dir="ltr"] #about .value-more p{padding:0 6px 26px 76px}
 #teamCar .person .card-body{padding:12px 2px 0!important;text-align:start!important}
 #teamCar .person .card-body h3{margin:0 0 3px!important;color:#2E333B;font-size:17px}
 #teamCar .person .card-body p{margin:0!important;color:#6B7280;font-size:14px}
+#film.dark .eb{color:#F28C28!important}
 #contact{background:#F7F3EC}
 .contact-shell{max-width:880px;margin:0 auto;background:#FFFDF8;border:1px solid #E4D9C4;border-radius:28px;padding:44px 48px;box-shadow:0 18px 44px rgba(46,51,59,.09)}
 .contact-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #E4D9C4;background:#F7F3EC;color:#2E333B;border-radius:999px;padding:7px 20px;font-weight:600;font-size:16px}
@@ -1374,6 +1375,43 @@ body.menu-open .md-group:nth-child(8){animation-delay:.47s}
 @keyframes mdIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){body.menu-open .md-group{animation:none}.md-sub a:hover{transform:none}}
 </style>
+
+<style>
+/* ===== Other squares: same elegant numbered rows as About 01-04 (About unchanged) ===== */
+#eco .grid4,#eco .grid3,#tenders .grid3,#team .grid3{display:block;max-width:920px;margin-inline:auto;border-top:1px solid rgba(107,114,128,.28)}
+#eco .card.value,#eco .card.step,#tenders .card.step,#team .card.cert{
+  display:grid;grid-template-columns:52px 1fr auto;align-items:center;column-gap:18px;row-gap:2px;
+  background:transparent;border:0;border-bottom:1px solid rgba(107,114,128,.28);border-radius:0;
+  box-shadow:none;padding:22px 6px;text-align:start;height:auto;min-height:0}
+#eco .card.value::before,#eco .card.step::before,#tenders .card.step::before{display:none}
+#eco .card .n,#tenders .card .n{grid-column:1;grid-row:1/3;font-family:'Outfit','Inter',sans-serif;font-size:15px;font-weight:600;letter-spacing:.12em;color:#6B7280}
+#eco .card h3,#tenders .card h3{grid-column:2;margin:0;font-size:clamp(20px,2.4vw,27px);line-height:1.4;font-weight:700;color:#2E333B;transition:color .3s ease}
+#eco .card p,#tenders .card p{grid-column:2;margin:3px 0 0;font-size:15.5px;line-height:1.75;color:#6B7280}
+#eco .card:hover h3{color:#1ABC9C}
+#tenders a.card.step{text-decoration:none}
+#tenders a.card.step::after{content:"↓";grid-column:3;grid-row:1/3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(46,51,59,.28);color:#2E333B;background:rgba(255,253,248,.45);font-size:19px;transition:background .3s ease,color .3s ease,border-color .3s ease}
+#tenders a.card.step:hover h3{color:#F28C28}
+#tenders a.card.step:hover::after{background:#F28C28;border-color:#F28C28;color:#2E333B}
+#tenders .grid3>article.card.step{justify-content:flex-start!important}
+#team .grid3{counter-reset:cert}
+#team .card.cert{counter-increment:cert}
+#team .card.cert::before{content:counter(cert,decimal-leading-zero);position:static;grid-column:1;grid-row:1/3;height:auto;background:none;font-family:'Outfit','Inter',sans-serif;font-size:15px;font-weight:600;letter-spacing:.12em;color:#6B7280}
+#team .card.cert .iso{grid-column:2;margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-weight:700;color:#2E333B}
+#team .card.cert h3{grid-column:2;margin:2px 0 0;font-size:17px;line-height:1.5;font-weight:600;color:#6B7280}
+#team .card.cert .mono{grid-column:3;grid-row:1/3;margin:0;font-size:15px;color:#6B7280}
+#eco .card .n{margin:0;padding:0}
+#eco .card.value .n::after{display:none}
+#eco .card h3,#eco .card p,#tenders .card h3,#tenders .card p,#team .card.cert .iso,#team .card.cert h3{text-align:start;justify-self:start}
+@media(max-width:760px){
+  #eco .card.value,#eco .card.step,#tenders .card.step,#team .card.cert{grid-template-columns:34px 1fr auto;column-gap:12px;padding:18px 2px}
+  #eco .card .n,#tenders .card .n,#team .card.cert::before{font-size:13px}
+  #eco .card h3,#tenders .card h3{font-size:19px}
+  #eco .card p,#tenders .card p{font-size:14.5px;line-height:1.7}
+  #tenders a.card.step::after{width:38px;height:38px;font-size:17px}
+  #team .card.cert .iso{font-size:21px}
+  #team .card.cert h3{font-size:15px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
@@ -1408,8 +1446,8 @@ body.menu-open .md-group:nth-child(8){animation-delay:.47s}
       <a class="md-main" href="#about">من نحن</a>
       <div class="md-sub">
         <a href="#about">خبرة تصنع أيقونات مائية</a>
-        <a href="#team">الفريق</a>
         <a href="#partners">شركاء نعتزّ بهم وعملاء نخدمهم</a>
+        <a href="#team">الفريق</a>
       </div>
     </div>
     <div class="md-group">
@@ -1491,17 +1529,6 @@ body.menu-open .md-group:nth-child(8){animation-delay:.47s}
   <div class="stat"><div class="num"><span data-count="21">0</span></div><div class="lbl">شريكاً عالمياً · 3 حصرية</div></div>
   <div class="stat"><div class="num en">ISO</div><div class="lbl mono">9001 · 14001 · 45001</div></div>
 </div></div>
-
-<section id="film"><div class="wrap">
-  <div class="head reveal"><span class="eb">The Aqua Zain Film</span><h2>شاهدوا حرفتنا عن قرب</h2></div>
-  <div class="film reveal"><video preload="metadata" id="filmVideo" controls playsinline poster="assets/media/videos/hero-main-poster.jpg" src="assets/media/videos/hero-main.mp4"></video></div>
-  <div class="film-tabs" id="filmTabs">
-    <button class="active" data-src="assets/media/videos/hero-main.mp4" data-poster="assets/media/videos/hero-main-poster.jpg">الفيلم الرئيسي</button>
-    <button data-src="assets/media/videos/hero-uwalk.mp4" data-poster="assets/media/videos/hero-uwalk-poster.jpg">يو ووك</button>
-    <button data-src="assets/media/videos/hero-westfield.mp4" data-poster="assets/media/videos/hero-westfield-poster.jpg">ويستفيلد</button>
-    <button data-src="assets/media/videos/water-features.mp4" data-poster="assets/media/videos/water-features-poster.jpg">المعالم المائية</button>
-  </div>
-</div></section>
 
 <section id="about" class="alt"><div class="wrap">
   <div class="head reveal"><span class="eb">The Aqua Zain Standard</span><h2>خبرة تصنع أيقونات مائية</h2>
@@ -1642,6 +1669,17 @@ body.menu-open .md-group:nth-child(8){animation-delay:.47s}
   </div>
 </div></section>
 
+<section id="film" class="dark"><div class="wrap">
+  <div class="head reveal"><span class="eb">The Aqua Zain Film</span><h2>شاهدوا حرفتنا عن قرب</h2></div>
+  <div class="film reveal"><video preload="metadata" id="filmVideo" controls playsinline poster="assets/media/videos/hero-main-poster.jpg" src="assets/media/videos/hero-main.mp4"></video></div>
+  <div class="film-tabs" id="filmTabs">
+    <button class="active" data-src="assets/media/videos/hero-main.mp4" data-poster="assets/media/videos/hero-main-poster.jpg">الفيلم الرئيسي</button>
+    <button data-src="assets/media/videos/hero-uwalk.mp4" data-poster="assets/media/videos/hero-uwalk-poster.jpg">يو ووك</button>
+    <button data-src="assets/media/videos/hero-westfield.mp4" data-poster="assets/media/videos/hero-westfield-poster.jpg">ويستفيلد</button>
+    <button data-src="assets/media/videos/water-features.mp4" data-poster="assets/media/videos/water-features-poster.jpg">المعالم المائية</button>
+  </div>
+</div></section>
+
 <section id="studio" class="alt"><div class="wrap">
   <div class="head reveal"><span class="eb">Design Your Pool · Aqua Zain Studio</span><h2>صمّم مسبحك</h2>
   <p>اختر الشكل والتشطيب والإضاءة والمقاس والإضافات، وشاهد تصميمك يتغير أمامك لحظة بلحظة، ثم أرسله لمهندسينا ليعدّوا لك عرضاً خاصاً</p></div>
@@ -1773,18 +1811,13 @@ body.menu-open .md-group:nth-child(8){animation-delay:.47s}
   </div>
 </div></section>
 
-<section id="tenders" class="alt"><div class="wrap">
-  <div class="head reveal"><span class="eb">For Institutions &amp; Developers</span><h2>ملفات التأهيل والمناقصات</h2>
-  <p>للجهات الحكومية والمطورين والاستشاريين: ملفاتنا الرسمية جاهزة للتحميل، ومهندس مختص يرد على استفساراتكم</p></div>
-  <div class="grid3">
-    <a class="card step reveal tender-card" href="#contact" data-request="ملف الشركة 2026"><div class="n">01</div><h3>ملف الشركة 2026</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
-    <a class="card step reveal tender-card" href="#contact" data-request="ملف التأهيل المسبق"><div class="n">02</div><h3>ملف التأهيل المسبق</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
-    <a class="card step reveal tender-card" href="#contact" data-request="شهادات ISO 9001 · 14001 · 45001"><div class="n">03</div><h3>شهادات ISO 9001 · 14001 · 45001</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
-    <a class="card step reveal tender-card" href="#contact" data-request="قائمة المشاريع الحكومية المنفذة"><div class="n">04</div><h3>قائمة المشاريع الحكومية المنفذة</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
-    <a class="card step reveal tender-card" href="#contact" data-request="السجل التجاري وشهادة الزكاة والتصنيف"><div class="n">05</div><h3>السجل التجاري وشهادة الزكاة والتصنيف</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
-    <article class="card step reveal" style="display:flex;align-items:center;justify-content:center"><a class="btn btn-primary" href="#contact">اطلب ملف تأهيل مخصص</a></article>
-  </div>
-</div></section>
+<!-- TODO(عميل): لوجوهات العملاء والشركاء من السورس — تحتاج موافقة على العرض باسم أكوا زين -->
+<section id="partners" class="alt"><div class="wrap">
+  <div class="head reveal"><span class="eb">Exclusive Partners</span><h2>شركاء نعتزّ بهم وعملاء نخدمهم</h2></div>
+</div>
+<div class="marquee reveal" aria-label="الشركاء"><div class="marquee-track"><div class="partner-cell en">OASE</div><div class="partner-cell en">ASTRALPOOL</div><div class="partner-cell en">FIBERLI</div><div class="partner-cell en">Hayward</div><div class="partner-cell en">Pentair</div><div class="partner-cell en">Pahlén</div><div class="partner-cell en">Crystal Fountains</div><div class="partner-cell en">Polin Waterparks</div><div class="partner-cell en">Tylö</div><div class="partner-cell en">Helo</div><div class="partner-cell en">Finnleo</div><div class="partner-cell en">Amerec</div><div class="partner-cell en">Cepex</div><div class="partner-cell en">Elecro Engineering</div><div class="partner-cell en">Onix</div><div class="partner-cell en">Prozone</div><div class="partner-cell en">OASE</div><div class="partner-cell en">ASTRALPOOL</div><div class="partner-cell en">FIBERLI</div><div class="partner-cell en">Hayward</div><div class="partner-cell en">Pentair</div><div class="partner-cell en">Pahlén</div><div class="partner-cell en">Crystal Fountains</div><div class="partner-cell en">Polin Waterparks</div><div class="partner-cell en">Tylö</div><div class="partner-cell en">Helo</div><div class="partner-cell en">Finnleo</div><div class="partner-cell en">Amerec</div><div class="partner-cell en">Cepex</div><div class="partner-cell en">Elecro Engineering</div><div class="partner-cell en">Onix</div><div class="partner-cell en">Prozone</div></div></div>
+<div class="marquee reveal" aria-label="العملاء" style="margin-top:14px"><div class="marquee-track" style="animation-duration:55s;animation-direction:reverse"><div class="logo-cell"><img loading="lazy" src="assets/client-logos/saudi-aramco.png" alt="saudi-aramco"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/stc.png" alt="stc"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/marriott.png" alt="marriott"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/hilton.png" alt="hilton"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/hyatt.png" alt="hyatt"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/sheraton.png" alt="sheraton"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/sofitel.png" alt="sofitel"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/crowne-plaza.png" alt="crowne-plaza"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/roshn.png" alt="roshn"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-interior.png" alt="ministry-of-interior"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-health.png" alt="ministry-of-health"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-education.png" alt="ministry-of-education"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-sport.png" alt="ministry-of-sport"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-municipalities-housing.png" alt="ministry-of-municipalities-housing"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/saudi-aramco.png" alt="saudi-aramco"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/stc.png" alt="stc"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/marriott.png" alt="marriott"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/hilton.png" alt="hilton"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/hyatt.png" alt="hyatt"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/sheraton.png" alt="sheraton"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/sofitel.png" alt="sofitel"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/crowne-plaza.png" alt="crowne-plaza"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/roshn.png" alt="roshn"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-interior.png" alt="ministry-of-interior"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-health.png" alt="ministry-of-health"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-education.png" alt="ministry-of-education"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-sport.png" alt="ministry-of-sport"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-municipalities-housing.png" alt="ministry-of-municipalities-housing"></div></div></div>
+</section>
 
 <section id="team"><div class="wrap">
   <div class="head reveal"><span class="eb">The Team</span><h2>الفريق الذي ينفّذ</h2></div>
@@ -1810,7 +1843,20 @@ body.menu-open .md-group:nth-child(8){animation-delay:.47s}
   </div>
 </div></section>
 
-<section id="blog" class="alt"><div class="wrap">
+<section id="tenders" class="alt"><div class="wrap">
+  <div class="head reveal"><span class="eb">For Institutions &amp; Developers</span><h2>ملفات التأهيل والمناقصات</h2>
+  <p>للجهات الحكومية والمطورين والاستشاريين: ملفاتنا الرسمية جاهزة للتحميل، ومهندس مختص يرد على استفساراتكم</p></div>
+  <div class="grid3">
+    <a class="card step reveal tender-card" href="#contact" data-request="ملف الشركة 2026"><div class="n">01</div><h3>ملف الشركة 2026</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
+    <a class="card step reveal tender-card" href="#contact" data-request="ملف التأهيل المسبق"><div class="n">02</div><h3>ملف التأهيل المسبق</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
+    <a class="card step reveal tender-card" href="#contact" data-request="شهادات ISO 9001 · 14001 · 45001"><div class="n">03</div><h3>شهادات ISO 9001 · 14001 · 45001</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
+    <a class="card step reveal tender-card" href="#contact" data-request="قائمة المشاريع الحكومية المنفذة"><div class="n">04</div><h3>قائمة المشاريع الحكومية المنفذة</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
+    <a class="card step reveal tender-card" href="#contact" data-request="السجل التجاري وشهادة الزكاة والتصنيف"><div class="n">05</div><h3>السجل التجاري وشهادة الزكاة والتصنيف</h3><p class="mono">PDF · اطلب الملف ↓</p></a>
+    <article class="card step reveal" style="display:flex;align-items:center;justify-content:center"><a class="btn btn-primary" href="#contact">اطلب ملف تأهيل مخصص</a></article>
+  </div>
+</div></section>
+
+<section id="blog"><div class="wrap">
   <div class="head reveal"><span class="eb">Insights</span><h2>رؤى من عالم المياه</h2></div>
   <div class="grid2">
     <article class="card reveal blog-card" tabindex="0" role="button" data-unavailable="المقال الكامل قيد الإعداد وسيتاح قريباً"><img loading="lazy" src="assets/media/services/engineering-hydraulics-02-1600.webp" alt="" style="height:240px;width:100%;object-fit:cover">
@@ -1819,14 +1865,6 @@ body.menu-open .md-group:nth-child(8){animation-delay:.47s}
       <div class="card-body"><span class="meta">معالجة المياه · 10 سبتمبر 2026</span><h3>الأشعة فوق البنفسجية والأوزون: معالجة مكمّلة لمياه المسابح</h3></div></article>
   </div>
 </div></section>
-
-<!-- TODO(عميل): لوجوهات العملاء والشركاء من السورس — تحتاج موافقة على العرض باسم أكوا زين -->
-<section id="partners"><div class="wrap">
-  <div class="head reveal"><span class="eb">Exclusive Partners</span><h2>شركاء نعتزّ بهم وعملاء نخدمهم</h2></div>
-</div>
-<div class="marquee reveal" aria-label="الشركاء"><div class="marquee-track"><div class="partner-cell en">OASE</div><div class="partner-cell en">ASTRALPOOL</div><div class="partner-cell en">FIBERLI</div><div class="partner-cell en">Hayward</div><div class="partner-cell en">Pentair</div><div class="partner-cell en">Pahlén</div><div class="partner-cell en">Crystal Fountains</div><div class="partner-cell en">Polin Waterparks</div><div class="partner-cell en">Tylö</div><div class="partner-cell en">Helo</div><div class="partner-cell en">Finnleo</div><div class="partner-cell en">Amerec</div><div class="partner-cell en">Cepex</div><div class="partner-cell en">Elecro Engineering</div><div class="partner-cell en">Onix</div><div class="partner-cell en">Prozone</div><div class="partner-cell en">OASE</div><div class="partner-cell en">ASTRALPOOL</div><div class="partner-cell en">FIBERLI</div><div class="partner-cell en">Hayward</div><div class="partner-cell en">Pentair</div><div class="partner-cell en">Pahlén</div><div class="partner-cell en">Crystal Fountains</div><div class="partner-cell en">Polin Waterparks</div><div class="partner-cell en">Tylö</div><div class="partner-cell en">Helo</div><div class="partner-cell en">Finnleo</div><div class="partner-cell en">Amerec</div><div class="partner-cell en">Cepex</div><div class="partner-cell en">Elecro Engineering</div><div class="partner-cell en">Onix</div><div class="partner-cell en">Prozone</div></div></div>
-<div class="marquee reveal" aria-label="العملاء" style="margin-top:14px"><div class="marquee-track" style="animation-duration:55s;animation-direction:reverse"><div class="logo-cell"><img loading="lazy" src="assets/client-logos/saudi-aramco.png" alt="saudi-aramco"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/stc.png" alt="stc"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/marriott.png" alt="marriott"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/hilton.png" alt="hilton"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/hyatt.png" alt="hyatt"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/sheraton.png" alt="sheraton"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/sofitel.png" alt="sofitel"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/crowne-plaza.png" alt="crowne-plaza"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/roshn.png" alt="roshn"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-interior.png" alt="ministry-of-interior"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-health.png" alt="ministry-of-health"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-education.png" alt="ministry-of-education"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-sport.png" alt="ministry-of-sport"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-municipalities-housing.png" alt="ministry-of-municipalities-housing"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/saudi-aramco.png" alt="saudi-aramco"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/stc.png" alt="stc"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/marriott.png" alt="marriott"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/hilton.png" alt="hilton"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/hyatt.png" alt="hyatt"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/sheraton.png" alt="sheraton"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/sofitel.png" alt="sofitel"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/crowne-plaza.png" alt="crowne-plaza"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/roshn.png" alt="roshn"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-interior.png" alt="ministry-of-interior"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-health.png" alt="ministry-of-health"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-education.png" alt="ministry-of-education"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-sport.png" alt="ministry-of-sport"></div><div class="logo-cell"><img loading="lazy" src="assets/client-logos/ministry-of-municipalities-housing.png" alt="ministry-of-municipalities-housing"></div></div></div>
-</section>
 
 <section id="visit" class="alt"><div class="wrap">
   <div class="head reveal"><span class="eb">Book a Private Consultation</span><h2>موعد خاص مع مهندسينا</h2>
@@ -1876,9 +1914,9 @@ body.menu-open .md-group:nth-child(8){animation-delay:.47s}
   <p class="foot-about">شركة مقاولات مائية في الرياض، تبني المسابح والنوافير والجدران المائية ومعالجة المياه، بخبرة أكثر من 20 سنة بدأت من الشركة الأم «نيو بول».</p>
   <div class="foot-grid">
     <div><h4>روابط</h4><div class="foot-links">
-      <a href="#projects">المشاريع</a><a href="#about">من نحن</a>
-      <a href="#studio">صمّم مسبحك</a><a href="#blog">المجلة</a>
-      <a href="#services">ما نبنيه</a><a href="#contact">تواصل</a>
+      <a href="#about">من نحن</a><a href="#services">ما نبنيه</a>
+      <a href="#projects">المشاريع</a><a href="#studio">صمّم مسبحك</a>
+      <a href="#blog">المجلة</a><a href="#contact">تواصل</a>
     </div></div>
     <div class="foot-contact"><h4>تواصل</h4>
       <a class="num" href="tel:+966547141752">+966 54 714 1752</a>
@@ -1922,8 +1960,9 @@ const searchLinks=[...$$('#nav a')].map(a=>[a.textContent.trim(),a.getAttribute(
  ['سبا وعافية','#services','svc2'],['ساونا وبخار','#services','svc2'],['جاكوزي','#services','svc2'],['عمارة العافية','#services','svc2'],
  ['معالم مائية ونافورات','#services','svc3'],['المسابح العامة والصيانة','#services','svc4'],
  ['إنشاء المسابح','#services','sp1'],['ترميم المسابح','#services','sp2'],['عقود صيانة المسابح','#services','sp3'],
- ['مختارات من أعمالنا','#gallery',null],['شاهدوا حرفتنا عن قرب','#film',null],['الفريق','#team',null],
- ['شركاء نعتزّ بهم وعملاء نخدمهم','#partners',null],['احجز زيارة','#visit',null],['ملفات التأهيل والمناقصات','#tenders',null]]);
+ ['مختارات من أعمالنا','#gallery',null],['شاهدوا حرفتنا عن قرب','#film',null],
+ ['شركاء نعتزّ بهم وعملاء نخدمهم','#partners',null],['الفريق','#team',null],
+ ['ملفات التأهيل والمناقصات','#tenders',null],['احجز زيارة','#visit',null]]);
 function renderSearch(q){const tr=s=>window.__t?window.__t(s):s;const ql=q.toLowerCase();$('#searchResults').innerHTML=searchLinks.filter(([t])=>!q||t.includes(q)||tr(t).toLowerCase().includes(ql)).map(([t,h,tab])=>'<a href="'+h+'"'+(tab?' data-tab-target="'+tab+'"':'')+'>'+tr(t)+'</a>').join('')||'<a>'+tr('لا توجد نتائج')+'</a>';
   $$('#searchResults a').forEach(a=>a.onclick=()=>{$('#searchOverlay').hidden=true;
     if(a.dataset.tabTarget){const b=document.querySelector('[data-tab="'+a.dataset.tabTarget+'"]');if(b)b.click();}});}
