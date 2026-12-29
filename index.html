@@ -1612,6 +1612,34 @@ html[dir="ltr"] .hero-greeting{font-family:'Inter','IBM Plex Sans Arabic',sans-s
   }
 }
 </style>
+<style>
+/* ===== Full-scan fix: desktop-site / tablet header (761-1020) + compact desktop nav ===== */
+@media(min-width:761px) and (max-width:1020px){
+  header .wrap{padding:0 24px}
+  header .header-in{height:84px;gap:16px}
+  header .logo,header .logo img,header .header-tools,header .search-btn,header .burger,header .lang{height:48px!important}
+  header .logo img{width:auto}
+  header .header-tools{gap:10px}
+  header .search-btn{width:auto;padding:0 16px;gap:8px}
+  header .search-btn .hide-sm{display:inline!important}
+  header .burger{width:48px;padding:0}
+  header .lang{padding:3px}
+  header .lang a{width:auto;height:40px;min-height:40px;padding:0 12px;gap:7px;white-space:nowrap}
+  header .lang .lt{display:inline!important}
+  .hero-greeting{top:98px}
+  .stat .lbl{font-size:13px;white-space:nowrap}
+  .hero h1 .hero-symbol{inset-inline-start:-.5em;width:.36em;height:.36em}
+}
+@media(min-width:1021px) and (max-width:1240px){
+  header .wrap{padding:0 24px}
+  header .header-in{gap:14px}
+  header nav.main{gap:13px;font-size:13px}
+  html[dir="ltr"] nav.main{gap:11px;font-size:12px}
+  header .search-btn{padding:0 12px}
+  header .lang a{padding:0 9px;gap:5px}
+  .hero h1 .hero-symbol{inset-inline-start:-.52em;width:.38em;height:.38em}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
