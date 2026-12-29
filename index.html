@@ -1512,9 +1512,11 @@ header .lang a{box-sizing:border-box;align-items:center;justify-content:center;l
 }
 </style>
 <style>
-/* Company symbol beside hero title, like a small star before the word */
-.hero h1 .hero-symbol{display:inline-block;width:.62em;height:.62em;object-fit:contain;vertical-align:.08em;margin-inline-end:.16em;filter:drop-shadow(0 2px 6px rgba(46,51,59,.25))}
-@media(max-width:640px){.hero h1 .hero-symbol{width:.58em;height:.58em}}
+/* Company symbol: small, out at the far start edge (right in Arabic),
+   absolutely positioned so it never moves the title text */
+.hero h1{position:relative}
+.hero h1 .hero-symbol{position:absolute;inset-inline-start:-.62em;top:.2em;width:.42em;height:.42em;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(46,51,59,.25));pointer-events:none}
+@media(max-width:640px){.hero h1 .hero-symbol{inset-inline-start:-.56em;top:.24em;width:.4em;height:.4em}}
 </style>
 </head>
 <body>
