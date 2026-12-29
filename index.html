@@ -1691,6 +1691,17 @@ section.hero#top{background-color:#E8DCC4;background-image:url("data:image/jpeg;
 section.hero#top .hero-bg{background:transparent}
 .hero .eb,.hero h1,.hero p,.hero-btns,.hero-services .hs-item{animation:none!important;opacity:1!important;transform:none!important}
 .md-main::after{content:none!important}
+.md-main{gap:10px!important}
+.md-main::before{content:""!important;display:block!important;flex:0 0 auto;width:18px;height:18px;background:url("assets/brand/symbol-color.svg") center/contain no-repeat}
+nav.main a{display:inline-flex;align-items:center;gap:6px}
+nav.main a::before{content:"";flex:0 0 auto;width:14px;height:14px;background:url("assets/brand/symbol-color.svg") center/contain no-repeat}
+/* Values accordion: smooth open/close, no jump */
+#about .value-more{opacity:0;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+#about .value-row.open .value-more{opacity:1}
+#about .value-more-inner{transform:translateY(-8px);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+#about .value-row.open .value-more-inner{transform:translateY(0)}
+#about .value-plus{transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s ease,color .3s ease,border-color .3s ease}
+@media(prefers-reduced-motion:reduce){#about .value-more,#about .value-more-inner,#about .value-plus{transition:none}}
 .reveal{transition-duration:.75s!important}
 .rv-panels.in .tab-panel.active>*{animation-duration:.7s!important}
 </style>
@@ -2631,23 +2642,34 @@ window.__t=s=>window.__lang==='en'?(EN_DICT[s]||s):s;
 /* About values accordion */
 (function(){
   const rows=[...document.querySelectorAll('#valuesAccordion .value-row')];
-  rows.forEach(row=>{
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function closeRow(row){
+    if(!row.classList.contains('open'))return;
     const btn=row.querySelector('.value-head');
     const panel=document.getElementById(btn.getAttribute('aria-controls'));
+    row.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+    if(panel){
+      if(reduced){panel.hidden=true;}
+      else setTimeout(()=>{if(!row.classList.contains('open'))panel.hidden=true;},580);
+    }
+  }
+  function openRow(row){
+    const btn=row.querySelector('.value-head');
+    const panel=document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded','true');
+    if(panel)panel.hidden=false;
+    if(reduced){row.classList.add('open');return;}
+    /* render the closed state first, then animate to open on the next frames */
+    void row.offsetHeight;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>row.classList.add('open')));
+  }
+  rows.forEach(row=>{
+    const btn=row.querySelector('.value-head');
     btn.addEventListener('click',()=>{
       const willOpen=!row.classList.contains('open');
-      rows.forEach(other=>{
-        const ob=other.querySelector('.value-head');
-        const op=document.getElementById(ob.getAttribute('aria-controls'));
-        other.classList.remove('open');
-        ob.setAttribute('aria-expanded','false');
-        if(op)op.hidden=true;
-      });
-      if(willOpen){
-        row.classList.add('open');
-        btn.setAttribute('aria-expanded','true');
-        if(panel)panel.hidden=false;
-      }
+      rows.forEach(other=>{if(other!==row)closeRow(other);});
+      if(willOpen)openRow(row);else closeRow(row);
     });
   });
 })();
