@@ -1518,6 +1518,23 @@ header .lang a{box-sizing:border-box;align-items:center;justify-content:center;l
 .hero h1 .hero-symbol{position:absolute;inset-inline-start:-.62em;top:.2em;width:.42em;height:.42em;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(46,51,59,.25));pointer-events:none}
 @media(max-width:640px){.hero h1 .hero-symbol{inset-inline-start:-.56em;top:.24em;width:.4em;height:.4em}}
 </style>
+<style>
+/* ===== Mobile menu: smooth open, no bottom glitch / no jump =====
+   Causes removed: 100dvh height fighting top/bottom as the browser bar
+   moves, staggered groups rising from below, backdrop blur repaint,
+   and the pulsing WhatsApp float showing through at the bottom. */
+html{scrollbar-gutter:stable}
+.mobile-backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;transition:opacity .35s ease,visibility .35s;will-change:opacity}
+.mobile-drawer{height:auto;inset-block:0;transform:translate3d(105%,0,0);transition:transform .45s cubic-bezier(.22,1,.36,1),visibility .45s;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+html[dir="ltr"] .mobile-drawer{transform:translate3d(-105%,0,0)}
+body.menu-open .mobile-drawer{transform:translate3d(0,0,0)}
+body.menu-open .md-group{animation:none}
+.md-nav{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.md-foot{padding-bottom:max(26px,env(safe-area-inset-bottom))}
+.wa-float{transition:opacity .25s ease}
+body.menu-open .wa-float{opacity:0;pointer-events:none;animation:none}
+@media(prefers-reduced-motion:reduce){.mobile-drawer,.mobile-backdrop{transition:none}}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
@@ -2053,7 +2070,9 @@ function setMenu(open){
   document.body.classList.toggle('menu-open',open);
   $('#burger').setAttribute('aria-expanded',open);
   drawer.setAttribute('aria-hidden',!open);
-  if(open)$('#menuClose').focus({preventScroll:true});
+  /* Focus only after the slide finishes: focusing mid-animation makes
+     mobile browsers shift the visual viewport (the bottom jump). */
+  if(open)setTimeout(()=>{if(document.body.classList.contains('menu-open'))$('#menuClose').focus({preventScroll:true});},480);
 }
 $('#burger').onclick=()=>setMenu(!document.body.classList.contains('menu-open'));
 $('#menuClose').onclick=()=>{setMenu(false);$('#burger').focus({preventScroll:true});};
