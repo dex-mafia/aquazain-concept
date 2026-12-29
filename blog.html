@@ -1840,10 +1840,10 @@ $$('#mobileDrawer a[href^="#"]:not([data-set-lang])').forEach(a=>a.addEventListe
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))setMenu(false);});
 /* header search (original) */
 const searchLinks=[...$$('#nav a')].map(a=>[a.textContent.trim(),a.getAttribute('href'),null]).concat([
- ['مسابح خاصة وفندقية','services.html#services','svc1'],['هندسة المياه','services.html#services','svc1'],
- ['سبا وعافية','services.html#services','svc2'],['ساونا وبخار','services.html#services','svc2'],['جاكوزي','services.html#services','svc2'],['عمارة العافية','services.html#services','svc2'],
- ['معالم مائية ونافورات','services.html#services','svc3'],['المسابح العامة والصيانة','services.html#services','svc4'],
- ['إنشاء المسابح','services.html#services','sp1'],['ترميم المسابح','services.html#services','sp2'],['عقود صيانة المسابح','services.html#services','sp3'],
+ ['مسابح خاصة وفندقية','services.html?tab=svc1','svc1'],['هندسة المياه','services.html?tab=svc1','svc1'],
+ ['سبا وعافية','services.html?tab=svc2','svc2'],['ساونا وبخار','services.html?tab=svc2','svc2'],['جاكوزي','services.html?tab=svc2','svc2'],['عمارة العافية','services.html?tab=svc2','svc2'],
+ ['معالم مائية ونافورات','services.html?tab=svc3','svc3'],['المسابح العامة والصيانة','services.html?tab=svc4','svc4'],
+ ['إنشاء المسابح','services.html?tab=sp1','sp1'],['ترميم المسابح','services.html?tab=sp2','sp2'],['عقود صيانة المسابح','services.html?tab=sp3','sp3'],
  ['مختارات من أعمالنا','projects.html#gallery',null],['تعرف على أعمالنا','projects.html#film',null],
  ['شركاء نعتزّ بهم وعملاء نخدمهم','about.html#partners',null],['الفريق','about.html#team',null],
  ['ملفات التأهيل والمناقصات','tenders.html#tenders',null]]);
@@ -1920,7 +1920,8 @@ $$('[data-tabs]').forEach(group=>{
 /* hero service shortcuts: activate the matching tab, then smooth-scroll to it */
 $$('a[data-tab-target],.hero-services a.hs-item').forEach(link=>link.addEventListener('click',e=>{
   const hash=link.getAttribute('href');
-  const target=hash&&document.querySelector(hash);
+  if(!hash||hash[0]!=='#')return; /* independent page link: navigate */
+  const target=document.querySelector(hash);
   if(!target)return;
   e.preventDefault();
   const tabId=link.dataset.tabTarget;
@@ -1940,6 +1941,15 @@ $$('a[data-tab-target],.hero-services a.hs-item').forEach(link=>link.addEventLis
       setTimeout(()=>el.classList.remove('flash-highlight'),2400);},reduce?60:750);
   }
 }));
+/* deep link from another page: ?tab=svc2&hl=... activates the tab here */
+(function(){try{const q=new URLSearchParams(location.search);const tabId=q.get('tab');
+  if(tabId){const btn=document.querySelector('[data-tab="'+tabId+'"]');if(btn&&!btn.classList.contains('active'))btn.click();
+    const hl=q.get('hl');
+    if(hl){const panel=document.getElementById(tabId);
+      const hlEn=(typeof EN_DICT!=='undefined'&&EN_DICT[hl])||hl;
+      const el=panel&&[...panel.querySelectorAll('li,h3,.eb')].find(n=>{const t=n.textContent.trim();return t.includes(hl)||t.includes(hlEn);});
+      if(el)setTimeout(()=>{el.classList.add('flash-highlight');setTimeout(()=>el.classList.remove('flash-highlight'),2400);},350);}}
+}catch(e){}})();
 /* film tabs */
 $$('#filmTabs button').forEach(b=>b.onclick=()=>{
   $$('#filmTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
