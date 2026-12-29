@@ -832,6 +832,37 @@ footer a:hover{color:var(--turq-light)}
 .chips[data-group="shape"],.chips[data-group="finish"]{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .chips[data-group="light"]{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .chips[data-group="shape"] button,.chips[data-group="finish"] button,.chips[data-group="light"] button{justify-content:center;width:100%}
+/* studio practical polish: image-matched cards, smooth live preview */
+.ctrl-group{border-radius:14px}
+.chips button{border-radius:10px;min-height:48px;font-size:15.5px}
+.chips button:active{transform:scale(.98)}
+.chips button:focus-visible,.extras-grid button:focus-visible,#sendDesign:focus-visible{outline:3px solid rgba(26,188,156,.55);outline-offset:2px}
+.extras-grid button{border-radius:10px;min-height:48px}
+.light-ico{font-size:17px;line-height:1;color:var(--orange-dark)}
+.chips button.active .light-ico{color:var(--orange)}
+.slider-row input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:linear-gradient(to left,var(--orange) var(--p,32%),rgba(107,114,128,.25) var(--p,32%));outline:none}
+html[dir="ltr"] .slider-row input[type=range]{background:linear-gradient(to right,var(--orange) var(--p,32%),rgba(107,114,128,.25) var(--p,32%))}
+.slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--orange);box-shadow:0 3px 10px rgba(46,51,59,.28);cursor:grab}
+.slider-row input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--orange);box-shadow:0 3px 10px rgba(46,51,59,.28);cursor:grab}
+.slider-row input[type=range]:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(1.12)}
+.slider-scale{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--gray);margin:-4px 2px 2px;direction:ltr}
+.num-box:focus-within{border-color:var(--turq);box-shadow:0 0 0 3px rgba(26,188,156,.18)}
+#poolSvg stop{transition:stop-color .55s ease}
+#sun,#sunGlow{transition:cy .6s ease,fill .6s ease}
+#stars{transition:opacity .6s ease}
+#extrasLayer>g{transition:opacity .35s ease}
+.summary-grid b{text-align:end;overflow-wrap:anywhere}
+@media(max-width:760px){
+  .studio-grid{display:flex;flex-direction:column}
+  .preview{display:contents}
+  .preview-card{order:-1;position:sticky;top:82px;z-index:6;width:100%;padding:12px 12px 8px}
+  .preview-head{padding:0 4px 8px}
+  .ctrl{order:0;width:100%}
+  .summary{order:1;width:100%}
+  .ctrl-group{padding:16px 14px}
+  .chips button{min-height:46px;padding:9px 8px;font-size:14.5px}
+}
+
 .tick li{text-align:start}
 .tab-panel>div{text-align:start}
 @media(prefers-reduced-motion:reduce){
@@ -1918,45 +1949,47 @@ html[dir="ltr"] .hero-greeting{font-family:'Inter','IBM Plex Sans Arabic',sans-s
       <div class="ctrl-group">
         <h4><span class="no">01</span> شكل المسبح</h4>
         <div class="chips" data-group="shape">
-          <button class="active" data-val="rect"><span class="shape-ico rect"></span>مستطيل</button>
-          <button data-val="oval"><span class="shape-ico oval"></span>بيضاوي</button>
-          <button data-val="free"><span class="shape-ico free"></span>حر</button>
-          <button data-val="infinity"><span class="shape-ico infinity"></span>إنفينيتي</button>
+          <button type="button" class="active" aria-pressed="true" data-val="rect"><span class="shape-ico rect"></span>مستطيل</button>
+          <button type="button" aria-pressed="false" data-val="oval"><span class="shape-ico oval"></span>بيضاوي</button>
+          <button type="button" aria-pressed="false" data-val="infinity"><span class="shape-ico infinity"></span>إنفينيتي</button>
+          <button type="button" aria-pressed="false" data-val="free"><span class="shape-ico free"></span>حر</button>
         </div>
       </div>
       <div class="ctrl-group">
         <h4><span class="no">02</span> تشطيب الماء</h4>
         <div class="chips" data-group="finish">
-          <button class="active" data-val="#1ABC9C"><span class="swatch" style="background:#1ABC9C"></span>فيروزي</button>
-          <button data-val="#0D6656"><span class="swatch" style="background:#0D6656"></span>تركواز عميق</button>
-          <button data-val="#7FD8C6"><span class="swatch" style="background:#7FD8C6"></span>تركواز فاتح</button>
-          <button data-val="#C9B183"><span class="swatch" style="background:#C9B183"></span>رملي</button>
+          <button type="button" class="active" aria-pressed="true" data-val="#1ABC9C"><span class="swatch" style="background:#1ABC9C"></span>فيروزي</button>
+          <button type="button" aria-pressed="false" data-val="#0D6656"><span class="swatch" style="background:#0D6656"></span>تركواز عميق</button>
+          <button type="button" aria-pressed="false" data-val="#7FD8C6"><span class="swatch" style="background:#7FD8C6"></span>تركواز فاتح</button>
+          <button type="button" aria-pressed="false" data-val="#C9B183"><span class="swatch" style="background:#C9B183"></span>رملي</button>
         </div>
       </div>
       <div class="ctrl-group">
         <h4><span class="no">03</span> أجواء الإضاءة</h4>
         <div class="chips" data-group="light">
-          <button class="active" data-val="day">نهارية</button>
-          <button data-val="sunset">غروب</button>
-          <button data-val="night">ليلية</button>
+          <button type="button" class="active" aria-pressed="true" data-val="day"><span class="light-ico" aria-hidden="true">☀</span>نهارية</button>
+          <button type="button" aria-pressed="false" data-val="sunset"><span class="light-ico" aria-hidden="true">◐</span>غروب</button>
+          <button type="button" aria-pressed="false" data-val="night"><span class="light-ico" aria-hidden="true">☾</span>ليلية</button>
         </div>
       </div>
       <div class="ctrl-group">
         <h4><span class="no">04</span> المقاس بالمتر</h4>
         <div class="slider-row"><label for="len">الطول</label>
           <input type="range" id="len" min="6" max="25" step="0.5" value="12">
-          <div class="num-box"><input type="number" id="lenNum" min="6" max="25" step="0.5" value="12" aria-label="الطول بالمتر"><span>م</span></div></div>
+          <div class="num-box"><input type="number" id="lenNum" min="6" max="25" step="0.5" value="12" inputmode="decimal" aria-label="الطول بالمتر"><span>م</span></div></div>
+        <div class="slider-scale" aria-hidden="true"><span>6 m</span><span>25 m</span></div>
         <div class="slider-row"><label for="wid">العرض</label>
           <input type="range" id="wid" min="3" max="12" step="0.5" value="6">
-          <div class="num-box"><input type="number" id="widNum" min="3" max="12" step="0.5" value="6" aria-label="العرض بالمتر"><span>م</span></div></div>
+          <div class="num-box"><input type="number" id="widNum" min="3" max="12" step="0.5" value="6" inputmode="decimal" aria-label="العرض بالمتر"><span>م</span></div></div>
+        <div class="slider-scale" aria-hidden="true"><span>3 m</span><span>12 m</span></div>
       </div>
       <div class="ctrl-group">
         <h4><span class="no">05</span> إضافات اختيارية</h4>
         <div class="chips extras-grid" data-group="extras">
-          <button data-val="جاكوزي"><span class="tickbox">✓</span>جاكوزي</button>
-          <button data-val="شلال"><span class="tickbox">✓</span>شلال</button>
-          <button data-val="إضاءة LED"><span class="tickbox">✓</span>إضاءة LED</button>
-          <button data-val="تسخين"><span class="tickbox">✓</span>تسخين</button>
+          <button type="button" aria-pressed="false" data-val="جاكوزي"><span class="tickbox">✓</span>جاكوزي</button>
+          <button type="button" aria-pressed="false" data-val="شلال"><span class="tickbox">✓</span>شلال</button>
+          <button type="button" aria-pressed="false" data-val="إضاءة LED"><span class="tickbox">✓</span>إضاءة LED</button>
+          <button type="button" aria-pressed="false" data-val="تسخين"><span class="tickbox">✓</span>تسخين</button>
         </div>
       </div>
     </div>
@@ -1978,7 +2011,7 @@ html[dir="ltr"] .hero-greeting{font-family:'Inter','IBM Plex Sans Arabic',sans-s
               <path d="M0,18 q18,-12 36,0 t36,0" stroke="rgba(255,255,255,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>
               <path d="M-18,34 q18,-10 36,0 t36,0 t36,0" stroke="rgba(255,255,255,.3)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
             </pattern>
-            <clipPath id="poolClip"><g id="clipShape"></g></clipPath>
+            <clipPath id="poolClip"><path id="clipShapePath"/></clipPath>
           </defs>
           <rect width="640" height="460" fill="url(#sky)"/>
           <circle id="sun" cx="548" cy="76" r="32" fill="#F28C28" opacity=".92"/>
@@ -1991,11 +2024,41 @@ html[dir="ltr"] .hero-greeting{font-family:'Inter','IBM Plex Sans Arabic',sans-s
           </g>
           <rect x="26" y="292" width="588" height="140" rx="20" fill="url(#deck)"/>
           <g stroke="rgba(201,177,131,.35)" stroke-width="2"><path d="M26,326 h588 M26,362 h588 M26,398 h588"/></g>
-          <g id="poolShadow"></g>
-          <g id="poolShape"></g>
-          <g clip-path="url(#poolClip)"><rect id="causticRect" x="0" y="180" width="640" height="260" fill="url(#caustics)"/><g id="poolInner"></g></g>
-          <g id="extrasLayer"></g>
-          <g id="dimLayer"></g>
+          <path id="poolShadowPath" fill="rgba(46,51,59,.22)"/>
+          <path id="poolShapePath" fill="url(#water)" stroke="#fffdf8" stroke-width="10"/>
+          <g clip-path="url(#poolClip)">
+            <rect id="causticRect" x="0" y="180" width="640" height="260" fill="url(#caustics)"/>
+            <g fill="rgba(255,255,255,.55)"><rect id="step1" height="9" rx="4"/><rect id="step2" height="9" rx="4"/><rect id="step3" height="9" rx="4"/></g>
+            <path id="lane1" stroke="rgba(255,255,255,.4)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path id="lane2" stroke="rgba(255,255,255,.4)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path id="lane3" stroke="rgba(255,255,255,.4)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <ellipse id="sunReflect" fill="rgba(255,255,255,.38)"/>
+            <rect id="infinityEdge" height="13" fill="rgba(217,243,236,.95)" opacity="0"/>
+          </g>
+          <g id="extrasLayer">
+            <g id="exWaterfall" opacity="0">
+              <rect x="0" y="-72" width="58" height="104" rx="10" fill="#9AA1AD"/>
+              <rect x="0" y="-72" width="58" height="16" rx="8" fill="#6B7280"/>
+              <path d="M12,-54 q8,50 2,86 M29,-54 q8,50 2,86 M46,-54 q7,50 1,86" stroke="#D9F3EC" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9"/>
+              <ellipse cx="32" cy="36" rx="34" ry="9" fill="rgba(255,255,255,.7)"/>
+            </g>
+            <g id="exJacuzzi" opacity="0">
+              <circle id="jacuzziOuter" r="42" fill="url(#water)" stroke="#fffdf8" stroke-width="8"/>
+              <circle id="jacuzziRing" r="27" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-dasharray="7 9"/>
+              <g fill="rgba(255,255,255,.85)"><circle id="jacB1" r="5"/><circle id="jacB2" r="4"/><circle id="jacB3" r="4.5"/></g>
+            </g>
+            <g id="exLed" opacity="0"></g>
+            <g id="exHeat" opacity="0" stroke="rgba(242,140,40,.9)" stroke-width="5" fill="none" stroke-linecap="round">
+              <path id="heat1"/><path id="heat2"/><path id="heat3"/>
+            </g>
+          </g>
+          <g id="dimLayer">
+            <g stroke="#8F7A4E" stroke-width="2" fill="none">
+              <path id="dimLenLine"/><path id="dimLenTicks"/><path id="dimWidLine"/><path id="dimWidTicks"/>
+            </g>
+            <text id="dimLenText" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" direction="ltr" fill="#2E333B">12 m</text>
+            <text id="dimWidText" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" direction="ltr" fill="#2E333B">6 m</text>
+          </g>
         </svg>
       </div>
       <div class="summary">
@@ -2008,7 +2071,7 @@ html[dir="ltr"] .hero-greeting{font-family:'Inter','IBM Plex Sans Arabic',sans-s
           <div><span>مساحة الماء</span><b id="sumArea" class="mono" dir="ltr">72 m²</b></div>
           <div><span>الإضافات</span><b id="sumExtras">بدون إضافات</b></div>
         </div>
-        <button class="btn" id="sendDesign">
+        <button type="button" class="btn" id="sendDesign">
           <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
           أرسل تصميمي واتساب واطلب عرضاً خاصاً
         </button>
@@ -2355,34 +2418,106 @@ function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b
   g=Math.min(255,Math.max(0,Math.round(f>0?g+(255-g)*f:g*(1+f))));
   b=Math.min(255,Math.max(0,Math.round(f>0?b+(255-b)*f:b*(1+f))));
   return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');}
-function poolPath(shape,x,y,w,h,fill,extra){
-  extra=extra||'';
-  if(shape==='rect')return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="${fill}" ${extra}/>`;
-  if(shape==='oval')return `<ellipse cx="${x+w/2}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}" fill="${fill}" ${extra}/>`;
-  if(shape==='free')return `<path d="M${x+34},${y+h} C${x-4},${y+h*.42} ${x+w*.16},${y-16} ${x+w*.44},${y+8} C${x+w*.68},${y+28} ${x+w*.82},${y+h*.2} ${x+w-8},${y+h*.52} C${x+w+2},${y+h*.8} ${x+w-30},${y+h} ${x+w-78},${y+h} Z" fill="${fill}" ${extra}/>`;
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" ${extra}/>`;
+function shapeD(shape,x,y,w,h){
+  if(shape==='oval'){
+    const cx=x+w/2,cy=y+h/2,rx=w/2,ry=h/2;
+    return `M${cx-rx},${cy} A${rx},${ry} 0 1,0 ${cx+rx},${cy} A${rx},${ry} 0 1,0 ${cx-rx},${cy} Z`;
+  }
+  if(shape==='free'){
+    return `M${x+w*.10},${y+h} C${x+w*.01},${y+h*.58} ${x+w*.10},${y+h*.10} ${x+w*.34},${y+h*.05} C${x+w*.55},${y} ${x+w*.66},${y+h*.16} ${x+w*.82},${y+h*.22} C${x+w*.97},${y+h*.28} ${x+w},${y+h*.55} ${x+w*.94},${y+h*.78} C${x+w*.88},${y+h} ${x+w*.72},${y+h} ${x+w*.55},${y+h} Z`;
+  }
+  const r=shape==='infinity'?12:Math.min(20,h/2);
+  return `M${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x+r} Q${x},${y+h} ${x},${y+h-r} V${y+r} Q${x},${y} ${x+r},${y} Z`;
+}
+const ledDots=[];
+(function(){
+  const g=$('#exLed');
+  for(let i=0;i<4;i++){
+    const glow=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    glow.setAttribute('fill','rgba(242,140,40,.35)');
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('r','7');dot.setAttribute('fill','#FFD9A8');
+    dot.setAttribute('stroke','#F28C28');dot.setAttribute('stroke-width','2');
+    g.appendChild(glow);g.appendChild(dot);ledDots.push([glow,dot]);
+  }
+})();
+let dispL=+$('#len').value,dispW=+$('#wid').value,poolRaf=null,poolLast=0;
+function fmtNum(v){return (Math.round(v*10)/10).toString().replace(/\.0$/,'');}
+function sliderFill(r){const p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--p',p+'%');}
+function drawFrame(){
+  const L=dispL,W=dispW;
+  const w=Math.min(520,150+L*14.5),h=Math.min(168,58+W*13.5),x=(640-w)/2,y=398-h;
+  const d=shapeD(state.shape,x,y,w,h);
+  $('#poolShadowPath').setAttribute('d',shapeD(state.shape,x,y+12,w,h));
+  $('#poolShapePath').setAttribute('d',d);
+  $('#clipShapePath').setAttribute('d',d);
+  const sw=Math.min(86,w*.24);
+  [['#step1',20,1],['#step2',36,.74],['#step3',52,.49]].forEach(([id,dy,f])=>{
+    const el=$(id);el.setAttribute('x',x+16);el.setAttribute('y',y+h-dy);el.setAttribute('width',sw*f);
+  });
+  [1,2,3].forEach(i=>{
+    const ly=y+h*i/4;
+    $('#lane'+i).setAttribute('d',`M${x+18},${ly} q${w/4},-9 ${w/2},0 t${Math.max(10,w/2-36)},0`);
+  });
+  const refl=$('#sunReflect');
+  refl.setAttribute('cx',x+w*.72);refl.setAttribute('cy',y+h*.34);
+  refl.setAttribute('rx',w*.16);refl.setAttribute('ry',h*.13);
+  const edge=$('#infinityEdge');
+  edge.setAttribute('x',x);edge.setAttribute('y',y+h-13);edge.setAttribute('width',w);
+  edge.setAttribute('opacity',state.shape==='infinity'?1:0);
+  /* extras: persistent groups, only position/opacity change */
+  const wf=$('#exWaterfall');
+  wf.setAttribute('opacity',state.extras.has('شلال')?1:0);
+  wf.setAttribute('transform',`translate(${Math.max(6,x-46)},${y})`);
+  const jac=$('#exJacuzzi'),jr=Math.min(42,20+h*.16),jx=Math.min(640-jr-6,x+w-16),jy=y+10;
+  jac.setAttribute('opacity',state.extras.has('جاكوزي')?1:0);
+  [['#jacuzziOuter',jr],['#jacuzziRing',jr*.64]].forEach(([id,r])=>{
+    const el=$(id);el.setAttribute('cx',jx);el.setAttribute('cy',jy);el.setAttribute('r',r);
+  });
+  [['#jacB1',-14,8],['#jacB2',4,-12],['#jacB3',16,14]].forEach(([id,dx,dy])=>{
+    const el=$(id);el.setAttribute('cx',jx+dx*jr/42);el.setAttribute('cy',jy+dy*jr/42);
+  });
+  const ledOn=state.extras.has('إضاءة LED')||state.light==='night';
+  $('#exLed').setAttribute('opacity',ledOn?1:0);
+  ledDots.forEach(([glow,dot],i)=>{
+    const cx=x+w*[0.16,0.38,0.62,0.84][i],cy=y+h-24;
+    glow.setAttribute('cx',cx);glow.setAttribute('cy',cy);
+    glow.setAttribute('r',Math.min(state.light==='night'?26:16,h*.24));
+    dot.setAttribute('cx',cx);dot.setAttribute('cy',cy);
+  });
+  $('#exHeat').setAttribute('opacity',state.extras.has('تسخين')?1:0);
+  [0.3,0.5,0.7].forEach((f,i)=>{
+    const hx=x+w*f;
+    $('#heat'+(i+1)).setAttribute('d',`M${hx},${y+26} q10,-16 0,-32 q-10,-16 0,-30`);
+  });
+  /* dimension lines follow the animated geometry, labels show target size */
+  const tL=+$('#len').value,tW=+$('#wid').value,dy=y+h+26,dx=Math.max(30,x-24);
+  $('#dimLenLine').setAttribute('d',`M${x},${dy} H${x+w}`);
+  $('#dimLenTicks').setAttribute('d',`M${x},${dy-6} v12 M${x+w},${dy-6} v12`);
+  $('#dimWidLine').setAttribute('d',`M${dx},${y} V${y+h}`);
+  $('#dimWidTicks').setAttribute('d',`M${dx-6},${y} h12 M${dx-6},${y+h} h12`);
+  const lt=$('#dimLenText');lt.setAttribute('x',320);lt.setAttribute('y',dy+24);lt.textContent=fmtNum(tL)+' m';
+  const wt=$('#dimWidText');wt.setAttribute('x',dx-12);wt.setAttribute('y',y+h/2);
+  wt.setAttribute('transform',`rotate(-90 ${dx-12} ${y+h/2})`);wt.textContent=fmtNum(tW)+' m';
+}
+function animatePool(ts){
+  const tL=+$('#len').value,tW=+$('#wid').value;
+  const dt=poolLast?Math.min(50,ts-poolLast):16;poolLast=ts;
+  const k=1-Math.exp(-dt/85);
+  dispL+=(tL-dispL)*k;dispW+=(tW-dispW)*k;
+  if(Math.abs(tL-dispL)<.01)dispL=tL;
+  if(Math.abs(tW-dispW)<.01)dispW=tW;
+  drawFrame();
+  if(dispL!==tL||dispW!==tW){poolRaf=requestAnimationFrame(animatePool);}
+  else{poolRaf=null;poolLast=0;}
 }
 function drawPool(){
   const L=+$('#len').value,W=+$('#wid').value;
-  $('#lenNum').value=L;$('#widNum').value=W;
-  const dims=L+' × '+W+' m';
+  if(document.activeElement!==$('#lenNum'))$('#lenNum').value=fmtNum(L);
+  if(document.activeElement!==$('#widNum'))$('#widNum').value=fmtNum(W);
+  sliderFill($('#len'));sliderFill($('#wid'));
+  const dims=fmtNum(L)+' × '+fmtNum(W)+' m';
   $('#dimsHead').textContent=dims;$('#sumDims').textContent=dims;
-  const w=Math.min(520,150+L*14.5),h=Math.min(168,58+W*13.5),x=(640-w)/2,y=398-h;
-  $('#poolShadow').innerHTML=poolPath(state.shape,x,y+12,w,h,'rgba(46,51,59,.22)');
-  $('#poolShape').innerHTML=poolPath(state.shape,x,y,w,h,'url(#water)','stroke="#fffdf8" stroke-width="10"');
-  $('#clipShape').innerHTML=poolPath(state.shape,x,y,w,h,'#2E333B');
-  let inner='';
-  /* steps */
-  inner+=`<g fill="rgba(255,255,255,.55)"><rect x="${x+16}" y="${y+h-20}" width="86" height="9" rx="4"/><rect x="${x+16}" y="${y+h-36}" width="64" height="9" rx="4"/><rect x="${x+16}" y="${y+h-52}" width="42" height="9" rx="4"/></g>`;
-  /* lane / depth lines */
-  for(let i=1;i<=3;i++){const ly=y+h*i/4;
-    inner+=`<path d="M${x+18},${ly} q${w/4},-9 ${w/2},0 t${w/2-36},0" stroke="rgba(255,255,255,.4)" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;}
-  /* sun reflection */
-  inner+=`<ellipse cx="${x+w*.72}" cy="${y+h*.34}" rx="${w*.16}" ry="${h*.13}" fill="rgba(255,255,255,.38)"/>`;
-  if(state.shape==='infinity'){
-    inner+=`<rect x="${x}" y="${y+h-13}" width="${w}" height="13" fill="rgba(217,243,236,.95)"/>`;
-  }
-  $('#poolInner').innerHTML=inner;
   $('#waterTop').setAttribute('stop-color',shade(state.finish,.55));
   $('#waterMid').setAttribute('stop-color',state.finish);
   $('#waterBot').setAttribute('stop-color',shade(state.finish,-.32));
@@ -2393,65 +2528,44 @@ function drawPool(){
   $('#sun').setAttribute('cy',state.light==='sunset'?150:76);
   $('#sunGlow').setAttribute('cy',state.light==='sunset'?150:76);
   $('#stars').setAttribute('opacity',sk[3]);
-  let ex='';
-  if(state.extras.has('جاكوزي')){
-    const jx=x+w-16,jy=y+8;
-    ex+=`<circle cx="${jx}" cy="${jy}" r="42" fill="url(#water)" stroke="#fffdf8" stroke-width="8"/>
-         <circle cx="${jx}" cy="${jy}" r="27" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-dasharray="7 9"/>
-         <g fill="rgba(255,255,255,.85)"><circle cx="${jx-14}" cy="${jy+8}" r="5"/><circle cx="${jx+4}" cy="${jy-12}" r="4"/><circle cx="${jx+16}" cy="${jy+14}" r="4.5"/></g>`;
-  }
-  if(state.extras.has('شلال')){
-    ex+=`<g><rect x="${x-52}" y="${y-72}" width="58" height="104" rx="10" fill="#9AA1AD"/>
-         <rect x="${x-52}" y="${y-72}" width="58" height="16" rx="8" fill="#6B7280"/>
-         <path d="M${x-40},${y-54} q8,50 2,86 M${x-23},${y-54} q8,50 2,86 M${x-6},${y-54} q7,50 1,86" stroke="#D9F3EC" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9"/>
-         <ellipse cx="${x-20}" cy="${y+36}" rx="34" ry="9" fill="rgba(255,255,255,.7)"/></g>`;
-  }
-  if(state.extras.has('إضاءة LED')||state.light==='night'){
-    const glow=state.light==='night'?26:16;
-    [0.16,0.38,0.62,0.84].forEach(f=>{
-      ex+=`<circle cx="${x+w*f}" cy="${y+h-24}" r="${glow}" fill="rgba(242,140,40,.35)"/><circle cx="${x+w*f}" cy="${y+h-24}" r="7" fill="#FFD9A8" stroke="#F28C28" stroke-width="2"/>`;});
-  }
-  if(state.extras.has('تسخين')){
-    ex+=`<g stroke="rgba(242,140,40,.9)" stroke-width="5" fill="none" stroke-linecap="round">
-         <path d="M${x+w*.3},${y+26} q10,-16 0,-32 q-10,-16 0,-30"/>
-         <path d="M${x+w*.5},${y+26} q10,-16 0,-32 q-10,-16 0,-30"/>
-         <path d="M${x+w*.7},${y+26} q10,-16 0,-32 q-10,-16 0,-30"/></g>`;
-  }
-  $('#extrasLayer').innerHTML=ex;
-  /* dimension lines */
-  const dy=y+h+26,dx=x-24;
-  $('#dimLayer').innerHTML=`
-    <g stroke="#8F7A4E" stroke-width="2">
-      <path d="M${x},${dy} H${x+w}"/><path d="M${x},${dy-6} v12 M${x+w},${dy-6} v12"/>
-      <path d="M${dx},${y} V${y+h}"/><path d="M${dx-6},${y} h12 M${dx-6},${y+h} h12"/>
-    </g>
-    <text x="320" y="${dy+24}" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" direction="ltr" fill="#2E333B">${L} m</text>
-    <text x="${dx-12}" y="${y+h/2}" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" direction="ltr" fill="#2E333B" transform="rotate(-90 ${dx-12} ${y+h/2})">${W} m</text>`;
-  const area=Math.round(L*W);
+  const factor={rect:1,infinity:1,oval:Math.PI/4,free:.82}[state.shape];
+  const area=Math.round(L*W*factor*10)/10;
   $('#sumShape').textContent=shapeNames[state.shape];
   $('#sumFinish').textContent=window.__lang==='en'?(window.__t?window.__t(state.finishName):state.finishName):state.finishName;
   $('#sumLight').textContent=lightNames[state.light];
-  $('#sumArea').textContent=area+' m²';
+  $('#sumArea').textContent=fmtNum(area)+' m²';
   const exNames=[...state.extras].map(x=>window.__lang==='en'&&window.__t?window.__t(x):x);
   $('#sumExtras').textContent=state.extras.size?exNames.join(window.__lang==='en'?', ':'، '):(window.__lang==='en'?'No extras':'بدون إضافات');
-  $('#designSummary').textContent=window.__lang==='en'?shapeNames[state.shape]+' pool · '+(window.__t?window.__t(state.finishName):state.finishName)+' finish · '+lightNames[state.light]+' lighting · '+L+'×'+W+' m · Water area '+area+' m²'+(state.extras.size?' · Extras: '+exNames.join(', '):' · No extras'):'مسبح '+shapeNames[state.shape]+' · تشطيب '+state.finishName+' · إضاءة '+lightNames[state.light]+' · '+L+'×'+W+' م · مساحة الماء '+area+' م²'+(state.extras.size?' · إضافات: '+[...state.extras].join('، '):' · بدون إضافات');
+  $('#designSummary').textContent=window.__lang==='en'?shapeNames[state.shape]+' pool · '+(window.__t?window.__t(state.finishName):state.finishName)+' finish · '+lightNames[state.light]+' lighting · '+fmtNum(L)+'×'+fmtNum(W)+' m · Water area '+fmtNum(area)+' m²'+(state.extras.size?' · Extras: '+exNames.join(', '):' · No extras'):'مسبح '+shapeNames[state.shape]+' · تشطيب '+state.finishName+' · إضاءة '+lightNames[state.light]+' · '+fmtNum(L)+'×'+fmtNum(W)+' م · مساحة الماء '+fmtNum(area)+' م²'+(state.extras.size?' · إضافات: '+[...state.extras].join('، '):' · بدون إضافات');
+  window.__poolDesign={shape:state.shape,finish:state.finishName,light:state.light,length_m:L,width_m:W,water_area_m2:area,extras:[...state.extras]};
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){dispL=L;dispW=W;drawFrame();return;}
+  if(!poolRaf)poolRaf=requestAnimationFrame(animatePool);
 }
 $$('.chips').forEach(group=>{
   group.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
     const g=group.dataset.group;
     if(g==='extras'){btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed',btn.classList.contains('active'));
       btn.classList.contains('active')?state.extras.add(btn.dataset.val):state.extras.delete(btn.dataset.val);}
-    else{group.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');state[g]=btn.dataset.val;
+    else{group.querySelectorAll('button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+      btn.classList.add('active');btn.setAttribute('aria-pressed','true');state[g]=btn.dataset.val;
       if(g==='finish')state.finishName=({'#1ABC9C':'فيروزي','#0D6656':'تركواز عميق','#7FD8C6':'تركواز فاتح','#C9B183':'رملي'})[btn.dataset.val]||btn.textContent.trim();}
     drawPool();});});
 function syncDim(range,num){
   const r=$(range),n=$(num);
-  r.oninput=drawPool;
-  n.onchange=()=>{let v=Math.min(+n.max,Math.max(+n.min,+n.value||+r.value));r.value=v;drawPool();};
+  r.addEventListener('input',()=>{n.value=fmtNum(+r.value);drawPool();});
+  n.addEventListener('input',()=>{
+    const v=parseFloat(n.value);
+    if(!isNaN(v)&&v>=+n.min&&v<=+n.max){r.value=v;drawPool();}
+  });
+  n.addEventListener('change',()=>{
+    let v=Math.min(+n.max,Math.max(+n.min,parseFloat(n.value)||+r.value));
+    v=Math.round(v*2)/2;r.value=v;n.value=fmtNum(v);drawPool();
+  });
+  n.addEventListener('focus',()=>n.select());
 }
 syncDim('#len','#lenNum');syncDim('#wid','#widNum');
-drawPool();
+drawFrame();drawPool();
 window.__drawPool=drawPool;window.__renderSearch=renderSearch;
 const WA='966547141752';
 $('#sendDesign').onclick=()=>{
@@ -2576,7 +2690,7 @@ window.__t=s=>window.__lang==='en'?(EN_DICT[s]||s):s;
   var design=document.getElementById('sendDesign');
   if(design)design.addEventListener('click',function(){
     var summary=document.getElementById('designSummary');
-    save({type:'design',details:summary?summary.textContent:'',lang:lang(),meta:{source:'pool-designer'}});
+    save({type:'design',details:summary?summary.textContent:'',lang:lang(),meta:Object.assign({source:'pool-designer'},window.__poolDesign||{})});
   });
 })();
 </script>
