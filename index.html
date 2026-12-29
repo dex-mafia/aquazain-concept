@@ -853,13 +853,27 @@ html[dir="ltr"] .slider-row input[type=range]{background:linear-gradient(to righ
 #extrasLayer>g{transition:opacity .35s ease}
 .summary-grid b{text-align:end;overflow-wrap:anywhere}
 @media(max-width:760px){
-  .studio-grid{display:flex;flex-direction:column}
-  .preview{display:contents}
-  .preview-card{order:-1;position:sticky;top:82px;z-index:6;width:100%;padding:12px 12px 8px}
-  .preview-head{padding:0 4px 8px}
-  .ctrl{order:0;width:100%}
-  .summary{order:1;width:100%}
-  .ctrl-group{padding:16px 14px}
+  /* Mobile studio flow: 01 shape, 02 finish, 03 light, live preview,
+     04 size sliders, 05 extras, summary. The compact preview sits in
+     normal flow directly above the sliders — preview and both sliders
+     fit one phone screen together, so the pool stays visible while a
+     slider is moving and nothing ever rides over anything else. */
+  .studio-grid{display:flex;flex-direction:column;gap:14px}
+  .ctrl,.preview{display:contents}
+  .ctrl>.ctrl-group{width:100%}
+  .ctrl>.ctrl-group:nth-child(1){order:1}
+  .ctrl>.ctrl-group:nth-child(2){order:2}
+  .ctrl>.ctrl-group:nth-child(3){order:3}
+  .preview-card{order:4;position:static;width:100%;padding:10px 12px 8px;background:linear-gradient(160deg,#FDFAF3,#F1E8D5);box-shadow:0 14px 34px rgba(46,51,59,.14)}
+  .ctrl>.ctrl-group:nth-child(4){order:5}
+  .ctrl>.ctrl-group:nth-child(5){order:6}
+  .summary{order:7;width:100%;margin-top:0}
+  .preview-head{padding:0 4px 7px;font-size:14.5px}
+  #poolSvg{height:186px}
+  .ctrl-group{padding:16px 14px;scroll-margin-top:84px}
+  .num-box{padding:6px 8px}
+  .num-box input{width:50px;font-size:16px;-moz-appearance:textfield;appearance:textfield}
+  .num-box input::-webkit-outer-spin-button,.num-box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .chips button{min-height:46px;padding:9px 8px;font-size:14.5px}
 }
 
