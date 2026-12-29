@@ -1946,6 +1946,46 @@ html[data-theme="dark"] footer a:hover,html[data-theme="dark"] .foot-links a:hov
 html[data-theme="dark"] .partner-cell{color:#E8DCC4}
 html[data-theme="light"] .head p,html[data-theme="light"] #about .value-copy p,html[data-theme="light"] #eco .card p,html[data-theme="light"] #tenders .card p,html[data-theme="light"] .contact-shell .lead{color:#59616E}
 </style>
+
+<style>
+/* ===== Video edits 29 Dec: merged header, no hero icons, lower buttons, shorter hero copy ===== */
+header{position:fixed;top:0;left:0;right:0}
+body{padding-top:92px}
+body:has(>section.hero){padding-top:0}
+@media(max-width:760px){body{padding-top:72px}body:has(>section.hero){padding-top:0}}
+/* header merged into the hero facade (home only), solid again on scroll */
+body:has(>section.hero) header:not(.scrolled){background:transparent;border-bottom:2px solid transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body:has(>section.hero) header:not(.scrolled) nav.main{color:#2E333B}
+body:has(>section.hero) header:not(.scrolled) .search-btn,
+body:has(>section.hero) header:not(.scrolled) .burger,
+body:has(>section.hero) header:not(.scrolled) .theme-btn,
+body:has(>section.hero) header:not(.scrolled) .lang{background:rgba(255,253,248,.45);border-color:rgba(46,51,59,.14);color:#2E333B;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body:has(>section.hero) header:not(.scrolled) .lang a{color:#2E333B}
+body:has(>section.hero) header:not(.scrolled) .lang a[aria-current]{background:#F28C28;color:#2E333B}
+html[data-theme="dark"] body:has(>section.hero) header:not(.scrolled) nav.main{color:#2E333B}
+html[data-theme="dark"] body:has(>section.hero) header:not(.scrolled) .logo img{content:url("assets/brand/logo-color.svg")}
+html[data-theme="dark"] body:has(>section.hero) header:not(.scrolled) .search-btn,
+html[data-theme="dark"] body:has(>section.hero) header:not(.scrolled) .burger,
+html[data-theme="dark"] body:has(>section.hero) header:not(.scrolled) .theme-btn,
+html[data-theme="dark"] body:has(>section.hero) header:not(.scrolled) .lang{background:rgba(255,253,248,.45);border-color:rgba(46,51,59,.14);color:#2E333B}
+html[data-theme="dark"] body:has(>section.hero) header:not(.scrolled) .lang a{color:#2E333B}
+html[data-theme="dark"] body:has(>section.hero) header:not(.scrolled) .lang a[aria-current]{background:#F28C28;color:#2E333B}
+header{transition:background .35s ease,box-shadow .35s ease,border-color .35s ease}
+/* hero: full facade under header, copy + buttons sit low, no icon strip */
+html[data-theme="dark"] section.hero p{color:#fff}
+section.hero p{color:#fff;text-shadow:0 1px 3px rgba(46,51,59,.75),0 2px 14px rgba(46,51,59,.55)}
+@media(max-width:760px){
+  section.hero{flex-direction:column;justify-content:flex-end}
+  section.hero .wrap{padding-top:110px!important;padding-bottom:88px!important}
+}
+
+section.hero{min-height:100svh;align-items:flex-end}
+section.hero .wrap{padding-top:150px;padding-bottom:58px}
+.hero-services{display:none!important}
+@media(max-width:760px){
+  section.hero .wrap{padding-top:120px;padding-bottom:46px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
@@ -2649,6 +2689,13 @@ if(q&&d&&!d.value)d.value=(window.__lang==='en'?'I would like to request the fil
     start();
   });
 })();
+</script>
+
+<script>
+/* merged header: transparent over hero, solid on scroll */
+(function(){var h=document.querySelector('header');if(!h)return;
+function f(){h.classList.toggle('scrolled',window.scrollY>40);}
+window.addEventListener('scroll',f,{passive:true});f();})();
 </script>
 </body>
 </html>
