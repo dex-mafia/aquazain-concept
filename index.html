@@ -1567,6 +1567,51 @@ html[dir="ltr"] .md-main{font-family:'Outfit','Inter',sans-serif}
 .md-foot .btn::after{content:"\2192";font-size:17px;line-height:1}
 .md-foot .btn:hover{background:#1ABC9C;color:#fff}
 </style>
+<style>
+/* ===== Hero greeting: time-aware welcome notification.
+   Appears once on open as a small toast under the header, then fades away.
+   Fixed + pointer-events:none, so it never moves or blocks the hero. ===== */
+.hero-greeting{
+  position:fixed;top:106px;left:50%;z-index:75;pointer-events:none;
+  display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);
+  padding:8px 16px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,253,248,.92);border:1px solid rgba(232,220,196,.95);
+  box-shadow:0 14px 34px rgba(46,51,59,.18),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+  color:#2E333B;font-family:'IBM Plex Sans Arabic',sans-serif;
+  font-size:13.5px;font-weight:600;line-height:1.5;letter-spacing:0;
+  opacity:0;visibility:hidden;transform:translate(-50%,-14px);
+  animation:heroGreetToast 5.8s cubic-bezier(.22,1,.36,1) .45s both;
+}
+html[dir="ltr"] .hero-greeting{font-family:'Inter','IBM Plex Sans Arabic',sans-serif;font-size:13px}
+.hero-greeting::before{
+  content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;
+  background:linear-gradient(135deg,#1ABC9C,#F28C28);
+  box-shadow:0 0 0 4px rgba(26,188,156,.16);
+}
+.hero-greeting strong{font-weight:800;color:#2E333B}
+.hero-greeting .greet-sep{color:#F28C28;font-weight:800}
+.hero-greeting.greet-done{opacity:0!important;visibility:hidden!important}
+@keyframes heroGreetToast{
+  0%{opacity:0;visibility:hidden;transform:translate(-50%,-14px)}
+  10%{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  84%{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  100%{opacity:0;visibility:hidden;transform:translate(-50%,-12px)}
+}
+@media(max-width:640px){
+  .hero-greeting{top:90px;padding:7px 14px;font-size:12.5px;gap:7px}
+  html[dir="ltr"] .hero-greeting{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-greeting{animation-name:heroGreetFade;transform:translate(-50%,0)}
+  @keyframes heroGreetFade{
+    0%{opacity:0;visibility:hidden}
+    10%{opacity:1;visibility:visible}
+    84%{opacity:1;visibility:visible}
+    100%{opacity:0;visibility:hidden}
+  }
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
@@ -1661,6 +1706,7 @@ html[dir="ltr"] .md-main{font-family:'Outfit','Inter',sans-serif}
 <section class="hero" id="top">
   <img class="hero-bg" src="assets/cover.jpg" alt="مسبح إنفينيتي فيروزي وشلال وفيلا فاخرة على البحر وقت الغروب">
   <div class="wrap"><div class="hero-copy">
+    <div class="hero-greeting" id="heroGreeting" role="status">أهلاً بك في أكوا زين</div>
     <h1><img class="hero-symbol" src="assets/brand/symbol-color.svg" alt="" aria-hidden="true">هندسة <span class="grad">المياه</span><br>بإتقان</h1>
     <p>مسابح وجاكوزي ونافورات ومرافق سبا لمن يطلب الكمال، بخبرة تتجاوز عشرين عاماً من الشركة الأم «نيو بول»</p>
     <div class="hero-btns">
@@ -2504,6 +2550,40 @@ window.__t=s=>window.__lang==='en'?(EN_DICT[s]||s):s;
     var summary=document.getElementById('designSummary');
     save({type:'design',details:summary?summary.textContent:'',lang:lang(),meta:{source:'pool-designer'}});
   });
+})();
+</script>
+<script>
+/* Hero greeting by visitor local time: morning by day, evening by night */
+(function(){
+  var el=document.getElementById('heroGreeting');
+  if(!el)return;
+  function update(){
+    var h=new Date().getHours();
+    var morning=h>=5&&h<17;
+    var en=window.__lang==='en';
+    var greet=en?(morning?'Good morning':'Good evening'):(morning?'صباح الخير':'مساء الخير');
+    var welcome=en?'welcome to Aqua Zain':'أهلاً بك في أكوا زين';
+    el.textContent='';
+    var strong=document.createElement('strong');
+    strong.textContent=greet;
+    var sep=document.createElement('span');
+    sep.className='greet-sep';
+    sep.textContent=en?',':'،';
+    var head=document.createElement('span');
+    head.appendChild(strong);
+    head.appendChild(sep);
+    var tail=document.createElement('span');
+    tail.textContent=welcome;
+    el.appendChild(head);
+    el.appendChild(tail);
+  }
+  window.__updateGreeting=update;
+  update();
+  document.querySelectorAll('[data-set-lang]').forEach(function(a){
+    a.addEventListener('click',function(){setTimeout(update,0);});
+  });
+  setTimeout(function(){el.classList.add('greet-done');},6600);
+  setInterval(update,60000);
 })();
 </script>
 </body>
