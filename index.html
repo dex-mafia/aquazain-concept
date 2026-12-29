@@ -1511,6 +1511,11 @@ header .lang a{box-sizing:border-box;align-items:center;justify-content:center;l
   header .lang a{width:34px;height:34px;min-height:34px}
 }
 </style>
+<style>
+/* Company symbol beside hero title, like a small star before the word */
+.hero h1 .hero-symbol{display:inline-block;width:.62em;height:.62em;object-fit:contain;vertical-align:.08em;margin-inline-end:.16em;filter:drop-shadow(0 2px 6px rgba(46,51,59,.25))}
+@media(max-width:640px){.hero h1 .hero-symbol{width:.58em;height:.58em}}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
@@ -1605,7 +1610,7 @@ header .lang a{box-sizing:border-box;align-items:center;justify-content:center;l
 <section class="hero" id="top">
   <img class="hero-bg" src="assets/cover.jpg" alt="مسبح إنفينيتي فيروزي وشلال وفيلا فاخرة على البحر وقت الغروب">
   <div class="wrap"><div class="hero-copy">
-    <h1>هندسة <span class="grad">المياه</span><br>بإتقان</h1>
+    <h1><img class="hero-symbol" src="assets/brand/symbol-color.svg" alt="" aria-hidden="true">هندسة <span class="grad">المياه</span><br>بإتقان</h1>
     <p>مسابح وجاكوزي ونافورات ومرافق سبا لمن يطلب الكمال، بخبرة تتجاوز عشرين عاماً من الشركة الأم «نيو بول»</p>
     <div class="hero-btns">
       <a class="btn btn-primary" href="#contact">ابدأ مشروعك</a>
@@ -2420,6 +2425,31 @@ window.__t=s=>window.__lang==='en'?(EN_DICT[s]||s):s;
         if(panel)panel.hidden=false;
       }
     });
+  });
+})();
+</script>
+<script>
+/* Aqua Zain backend: save requests to MySQL, WhatsApp flow unchanged */
+(function(){
+  function save(payload){
+    try{
+      fetch('api/submit.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  function lang(){return window.__lang==='en'?'en':'ar';}
+  function val(id){var el=document.getElementById(id);return el?el.value:'';}
+  var contact=document.getElementById('contactForm');
+  if(contact)contact.addEventListener('submit',function(){
+    save({type:'contact',name:val('cName'),phone:val('cPhone'),email:val('cEmail'),details:val('cDetails'),lang:lang(),meta:{source:'contact-form'}});
+  });
+  var visit=document.getElementById('visitForm');
+  if(visit)visit.addEventListener('submit',function(){
+    save({type:'booking',name:val('visitName'),details:val('visitType')+' | '+val('visitDay')+' | '+val('visitTime'),lang:lang(),meta:{visit_type:val('visitType'),day:val('visitDay'),time:val('visitTime'),source:'booking-form'}});
+  });
+  var design=document.getElementById('sendDesign');
+  if(design)design.addEventListener('click',function(){
+    var summary=document.getElementById('designSummary');
+    save({type:'design',details:summary?summary.textContent:'',lang:lang(),meta:{source:'pool-designer'}});
   });
 })();
 </script>
