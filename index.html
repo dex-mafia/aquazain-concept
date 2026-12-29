@@ -667,7 +667,7 @@ html[dir="ltr"] .hs-item{font-family:'Inter','IBM Plex Sans Arabic',sans-serif;f
 .hs-item span{display:flex;align-items:flex-start;justify-content:center;text-align:center;min-height:2.9em;max-width:100%;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(46,51,59,.72),0 2px 14px rgba(46,51,59,.62)}
 .hs-item::after{content:"";position:absolute;bottom:0;left:50%;width:30px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--turq),var(--orange));transform:translateX(-50%) scaleX(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
 .hs-item:hover{background:transparent;box-shadow:none;transform:translateY(-4px);color:var(--orange-pale)}
-.hs-item:hover svg{transform:none;color:var(--orange-pale);background:transparent;border-color:transparent;box-shadow:none}
+.hs-item:hover svg{transform:none;color:var(--orange-pale);background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 .hs-item:hover span{color:var(--orange-pale)}
 .hs-item:hover::after,.hs-item:focus-visible::after{transform:translateX(-50%) scaleX(1)}
 .hs-item:active{transform:translateY(-1px) scale(.98);background:transparent}
@@ -2006,6 +2006,34 @@ section.hero .hero-btns .btn{font-size:18px;min-height:62px;padding:17px 42px}
   section.hero p{font-size:18px}
   section.hero .hero-btns .btn{font-size:15px}
 }
+
+/* desktop only: New Pool positions — logo+menu start, tools end, title mid-start, proof bottom-end, CTA bottom-start. Mobile untouched */
+.hero-proof{display:none}
+@media(min-width:1021px){
+  body:has(>section.hero) header .header-in{justify-content:flex-start;gap:24px}
+  body:has(>section.hero) header .wrap{max-width:none;padding:0 56px}
+  body:has(>section.hero) header .logo img{height:34px!important}
+  body:has(>section.hero) header nav.main{gap:18px;font-size:13.5px}
+  body:has(>section.hero) header .logo{flex:0 0 auto}
+  body:has(>section.hero) header nav.main{margin-inline-start:10px;flex:0 0 auto}
+  body:has(>section.hero) header .header-tools{margin-inline-start:auto}
+  body:has(>section.hero) header:not(.scrolled) .search-btn,
+  body:has(>section.hero) header:not(.scrolled) .theme-btn,
+  body:has(>section.hero) header:not(.scrolled) .lang{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+  section.hero{align-items:stretch}
+  section.hero .wrap{max-width:none;width:100%;padding:118px 56px 24px;display:flex}
+  section.hero .hero-copy{display:flex;flex-direction:column;max-width:780px;width:100%}
+  section.hero h1{margin-inline-start:30px;font-size:clamp(56px,4.8vw,72px);line-height:1.14;margin-top:13svh;margin-bottom:20px}
+  html[dir="ltr"] section.hero h1{font-size:clamp(46px,4.1vw,62px)}
+  html[dir="ltr"] section.hero .hero-btns{padding-inline-start:78px}
+  section.hero p{font-size:20px;max-width:540px}
+  section.hero .hero-btns{margin-top:auto;justify-content:flex-start}
+  section.hero .hero-btns .btn{border-radius:999px;min-height:58px;padding:16px 38px;font-size:16.5px}
+  .hero-proof{display:flex;gap:52px;position:absolute;z-index:3;bottom:78px;inset-inline-end:56px;color:#fff;text-shadow:0 1px 3px rgba(46,51,59,.9),0 2px 18px rgba(46,51,59,.75)}
+  .hero-proof .hp-num{font-size:44px;font-weight:800;line-height:1;direction:ltr;text-align:end}
+  .hero-proof .hp-num em{color:#F28C28;font-style:normal}
+  .hero-proof .hp-lbl{font-size:14.5px;font-weight:700;margin-top:8px;text-align:end}
+}
 </style>
 </head>
 <body>
@@ -2068,8 +2096,9 @@ section.hero .hero-btns .btn{font-size:18px;min-height:62px;padding:17px 42px}
       <a class="btn btn-primary" href="contact.html">ابدأ مشروعك</a>
       <a class="btn btn-ghost" href="projects.html">تعرّف على مشاريعنا <span class="btn-arrow" aria-hidden="true">←</span></a>
     </div>
-  </div></div>
-</section>
+  </div>
+    <div class="hero-proof" aria-hidden="true"><div><div class="hp-num"><em>+</em>850</div><div class="hp-lbl">مشروع منجز</div></div><div><div class="hp-num"><em>+</em>20</div><div class="hp-lbl">عاماً من الخبرة</div></div></div>
+</div></section>
 
 <!-- TODO(عميل): الأرقام من السورس 850+/21/ISO — تحتاج تأكيدًا مقابل أرقام الموقع الحي -->
 <div class="stats-band"><div class="wrap stats">
