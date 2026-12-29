@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <script>/* Theme: light/dark, visitor choice saved */
 (function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('aquazain-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
 </script>
@@ -2171,7 +2172,7 @@ html[dir="ltr"] .foot-contact .foot-num{text-align:left}
       <a href="projects.html">المشاريع</a><a href="studio.html">صمّم مسبحك</a>
       <a href="blog.html">المجلة</a><a href="contact.html" aria-current="page" class="active">تواصل</a>
     </div></div>
-    <div class="foot-contact"><h4>تواصل معنا</h4><p class="foot-sub">للأسئلة والاستفسارات</p><a class="foot-num" href="tel:+966547141752">+966 54 714 1752</a><a class="foot-mail" href="mailto:info@aquazain.com">info@aquazain.com <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
+    <div class="foot-contact"><h4>تواصل معنا</h4><p class="foot-sub">للأسئلة والاستفسارات</p><a class="foot-num" href="tel:+966547141752" data-call="tel:+966547141752" aria-label="+966 54 714 1752">+966 54 714 1752</a><a class="foot-mail" href="mailto:info@aquazain.com">info@aquazain.com <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
     </div>
   </div>
   <div class="foot-bottom">
@@ -2770,5 +2771,15 @@ f();})();
 .car-btn{top:50%!important;transform:translateY(-50%)}
 .car-btn:hover{transform:translateY(calc(-50% - 2px))}
 @media(max-width:760px){.car-prev{inset-inline-start:4px!important}.car-next{inset-inline-end:4px!important}}
-</style></body>
+</style><script>
+/* Footer phone number: plain tel: call link, never WhatsApp */
+(function(){
+  document.querySelectorAll('.foot-num').forEach(function(a){
+    a.setAttribute('href','tel:+966547141752');
+    a.removeAttribute('target');
+    a.addEventListener('click',function(e){e.stopPropagation();},true);
+  });
+})();
+</script>
+</body>
 </html>
