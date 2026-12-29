@@ -2015,6 +2015,57 @@ header .lang-sep{opacity:.7;font-size:12px}
 html[data-theme="dark"] .svc-request input,html[data-theme="dark"] .svc-request select{background:#1F242B;color:#F7F3EC;border-color:rgba(232,220,196,.22)}
 @media(max-width:760px){.svc-request{padding:22px 18px}.svc-request .sr-grid{grid-template-columns:1fr}}
 </style>
+<style id="lang-hero-polish">
+/* chic language capsule: text only, no flags */
+header .lang,.md-lang{display:inline-flex!important;align-items:center;gap:2px!important;padding:3px!important;border:1px solid rgba(46,51,59,.14)!important;border-radius:999px!important;background:rgba(255,253,248,.8)!important;box-shadow:0 4px 14px rgba(46,51,59,.08)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);height:auto!important;flex:0 0 auto}
+header .lang a,.md-lang a{display:inline-flex!important;width:auto!important;flex:0 0 auto;align-items:center;gap:6px;padding:6px 12px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:600;color:#6B7280!important;line-height:1!important;white-space:nowrap;transition:background .25s,color .25s}
+header .lang a.en-link,.md-lang a[lang="en"]{font-family:'Outfit','Inter',sans-serif;font-size:12px!important;letter-spacing:.04em}
+header .lang a:hover,.md-lang a:hover{color:#2E333B!important;background:rgba(232,220,196,.55)!important}
+header .lang a[aria-current],.md-lang a[aria-current]{background:#F28C28!important;color:#2E333B!important;font-weight:700;box-shadow:0 3px 9px rgba(242,140,40,.35)}
+header .lang a[aria-current]::before,.md-lang a[aria-current]::before{content:"";width:5px;height:5px;border-radius:50%;background:#2E333B;flex:0 0 auto}
+header .lang a:focus-visible,.md-lang a:focus-visible{outline:2px solid #F28C28;outline-offset:2px}
+header .lang .lang-sep,.md-lang .md-sep{display:none!important}
+html[data-theme="dark"] header .lang,html[data-theme="dark"] .md-lang{background:rgba(31,36,43,.82)!important;border-color:rgba(232,220,196,.22)!important;box-shadow:0 4px 14px rgba(0,0,0,.25)!important}
+html[data-theme="dark"] header .lang a,html[data-theme="dark"] .md-lang a{color:#B9BFC9!important}
+html[data-theme="dark"] header .lang a:hover,html[data-theme="dark"] .md-lang a:hover{color:#F7F3EC!important;background:rgba(232,220,196,.12)!important}
+html[data-theme="dark"] header .lang a[aria-current],html[data-theme="dark"] .md-lang a[aria-current]{background:#F28C28!important;color:#2E333B!important}
+body:has(>section.hero) header:not(.scrolled) .lang{background:rgba(255,253,248,.8)!important;border-color:rgba(46,51,59,.14)!important}
+body:has(>section.hero) header:not(.scrolled) .lang a{color:#6B7280!important}
+body:has(>section.hero) header:not(.scrolled) .lang a[aria-current]{background:#F28C28!important;color:#2E333B!important}
+@media(max-width:760px){
+  header .lang{padding:2px!important}
+  header .lang a{padding:5px 9px!important;font-size:11.5px!important;gap:5px}
+  header .lang a.en-link{font-size:11px!important}
+  header .header-tools{gap:4px!important}
+}
+/* hero title a touch smaller */
+section.hero h1{font-size:clamp(64px,7.2vw,104px)}
+html[dir="ltr"] section.hero h1{font-size:clamp(58px,6.2vw,92px)}
+@media(max-width:760px){
+  section.hero h1{font-size:min(60px,15vw)}
+  html[dir="ltr"] section.hero h1{font-size:min(50px,12.8vw)}
+}
+@media(min-width:1021px){
+  section.hero h1{font-size:clamp(50px,4.3vw,64px)}
+  html[dir="ltr"] section.hero h1{font-size:clamp(42px,3.7vw,56px)}
+}
+</style>
+<style id="btn-lang-fix">
+/* separate the two service buttons, primary vs outline */
+.btn-center{display:flex;justify-content:center;align-items:stretch;gap:14px;flex-wrap:wrap;margin-top:24px}
+.btn-center .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn-center .svc-request-btn{background:#F28C28!important;color:#2E333B!important;border-color:#F28C28!important;font-weight:700;box-shadow:0 8px 20px rgba(242,140,40,.28)}
+.btn-center .svc-request-btn:hover{background:#E07B1A!important;border-color:#E07B1A!important}
+@media(max-width:760px){
+  .btn-center{gap:12px}
+  .btn-center .btn{flex:1 1 140px;min-height:52px;padding:14px 12px}
+  /* compact chic labels on mobile so the capsule fits the header */
+  header .lang a .lt{display:none!important}
+  header .lang a[data-set-lang="ar"]::after{content:"عربي"}
+  header .lang a[data-set-lang="en"]::after{content:"EN";font-family:'Outfit','Inter',sans-serif;letter-spacing:.06em}
+  header .lang a{padding:5px 10px!important}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">

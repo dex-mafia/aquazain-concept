@@ -2059,6 +2059,57 @@ header .lang-sep{opacity:.7;font-size:12px}
 html[data-theme="dark"] .svc-request input,html[data-theme="dark"] .svc-request select{background:#1F242B;color:#F7F3EC;border-color:rgba(232,220,196,.22)}
 @media(max-width:760px){.svc-request{padding:22px 18px}.svc-request .sr-grid{grid-template-columns:1fr}}
 </style>
+<style id="lang-hero-polish">
+/* chic language capsule: text only, no flags */
+header .lang,.md-lang{display:inline-flex!important;align-items:center;gap:2px!important;padding:3px!important;border:1px solid rgba(46,51,59,.14)!important;border-radius:999px!important;background:rgba(255,253,248,.8)!important;box-shadow:0 4px 14px rgba(46,51,59,.08)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);height:auto!important;flex:0 0 auto}
+header .lang a,.md-lang a{display:inline-flex!important;width:auto!important;flex:0 0 auto;align-items:center;gap:6px;padding:6px 12px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:600;color:#6B7280!important;line-height:1!important;white-space:nowrap;transition:background .25s,color .25s}
+header .lang a.en-link,.md-lang a[lang="en"]{font-family:'Outfit','Inter',sans-serif;font-size:12px!important;letter-spacing:.04em}
+header .lang a:hover,.md-lang a:hover{color:#2E333B!important;background:rgba(232,220,196,.55)!important}
+header .lang a[aria-current],.md-lang a[aria-current]{background:#F28C28!important;color:#2E333B!important;font-weight:700;box-shadow:0 3px 9px rgba(242,140,40,.35)}
+header .lang a[aria-current]::before,.md-lang a[aria-current]::before{content:"";width:5px;height:5px;border-radius:50%;background:#2E333B;flex:0 0 auto}
+header .lang a:focus-visible,.md-lang a:focus-visible{outline:2px solid #F28C28;outline-offset:2px}
+header .lang .lang-sep,.md-lang .md-sep{display:none!important}
+html[data-theme="dark"] header .lang,html[data-theme="dark"] .md-lang{background:rgba(31,36,43,.82)!important;border-color:rgba(232,220,196,.22)!important;box-shadow:0 4px 14px rgba(0,0,0,.25)!important}
+html[data-theme="dark"] header .lang a,html[data-theme="dark"] .md-lang a{color:#B9BFC9!important}
+html[data-theme="dark"] header .lang a:hover,html[data-theme="dark"] .md-lang a:hover{color:#F7F3EC!important;background:rgba(232,220,196,.12)!important}
+html[data-theme="dark"] header .lang a[aria-current],html[data-theme="dark"] .md-lang a[aria-current]{background:#F28C28!important;color:#2E333B!important}
+body:has(>section.hero) header:not(.scrolled) .lang{background:rgba(255,253,248,.8)!important;border-color:rgba(46,51,59,.14)!important}
+body:has(>section.hero) header:not(.scrolled) .lang a{color:#6B7280!important}
+body:has(>section.hero) header:not(.scrolled) .lang a[aria-current]{background:#F28C28!important;color:#2E333B!important}
+@media(max-width:760px){
+  header .lang{padding:2px!important}
+  header .lang a{padding:5px 9px!important;font-size:11.5px!important;gap:5px}
+  header .lang a.en-link{font-size:11px!important}
+  header .header-tools{gap:4px!important}
+}
+/* hero title a touch smaller */
+section.hero h1{font-size:clamp(64px,7.2vw,104px)}
+html[dir="ltr"] section.hero h1{font-size:clamp(58px,6.2vw,92px)}
+@media(max-width:760px){
+  section.hero h1{font-size:min(60px,15vw)}
+  html[dir="ltr"] section.hero h1{font-size:min(50px,12.8vw)}
+}
+@media(min-width:1021px){
+  section.hero h1{font-size:clamp(50px,4.3vw,64px)}
+  html[dir="ltr"] section.hero h1{font-size:clamp(42px,3.7vw,56px)}
+}
+</style>
+<style id="btn-lang-fix">
+/* separate the two service buttons, primary vs outline */
+.btn-center{display:flex;justify-content:center;align-items:stretch;gap:14px;flex-wrap:wrap;margin-top:24px}
+.btn-center .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn-center .svc-request-btn{background:#F28C28!important;color:#2E333B!important;border-color:#F28C28!important;font-weight:700;box-shadow:0 8px 20px rgba(242,140,40,.28)}
+.btn-center .svc-request-btn:hover{background:#E07B1A!important;border-color:#E07B1A!important}
+@media(max-width:760px){
+  .btn-center{gap:12px}
+  .btn-center .btn{flex:1 1 140px;min-height:52px;padding:14px 12px}
+  /* compact chic labels on mobile so the capsule fits the header */
+  header .lang a .lt{display:none!important}
+  header .lang a[data-set-lang="ar"]::after{content:"عربي"}
+  header .lang a[data-set-lang="en"]::after{content:"EN";font-family:'Outfit','Inter',sans-serif;letter-spacing:.06em}
+  header .lang a{padding:5px 10px!important}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
@@ -2146,25 +2197,25 @@ html[data-theme="dark"] .svc-request input,html[data-theme="dark"] .svc-request 
       <div><span class="eb">Private &amp; Hotel Pools</span><h3>تصميم حسب الطلب</h3>
       <p>من الفكرة المعمارية حتى أول غطسة: نجمع الرؤية التصميمية مع الحسابات الإنشائية والهيدروليكية الدقيقة، ليكون المسبح جميلاً بقدر ما هو متين</p>
       <ul class="tick"><li>مسابح القصور والمجمعات السكنية</li><li>مسابح الفنادق: سطح، فناء، منتجع</li><li>مسابح داخلية وإنفينيتي وعاكسة</li><li>خط الماء والإضاءة وتشطيبات المحيط</li><li>غرف معدات هادئة وتشغيل يومي بسيط</li><li>مخططات هيدروليكية وكهروميكانيكية</li></ul>
-      <div class="btn-center"><a class="btn btn-outline" href="studio.html">صمّم مسبحك</a> <a class="btn btn-outline svc-request-btn" href="#serviceRequest" data-service="هندسة المياه">اطلب الخدمة</a></div></div>
+      <div class="btn-center"><a class="btn btn-outline" href="studio.html">صمّم مسبحك</a> <a class="btn btn-outline svc-request-btn" href="contact.html">اطلب الخدمة</a></div></div>
     </div>
     <div class="tab-panel" id="svc2">
       <img loading="lazy" decoding="async" src="assets/media/services/wellness-01-1536.webp" alt="سبا وجاكوزي">
       <div><span class="eb">Spa &amp; Jacuzzi</span><h3>السبا والاستجمام</h3>
       <p>مرافق سبا تُنفَّذ كحزمة واحدة مع المسبح: ساونا وبخار وحمام مغربي وجاكوزي، ومسابح علاجية بتحكم دقيق في الحرارة، بأنظمة عالمية من Tylö وFinnleo</p>
-      <ul class="tick"><li>ساونا خشب وحجر ملحي</li><li>غرف بخار وحمام مغربي</li><li>جاكوزي ساخن وبارد</li><li>مسابح علاجية للمستشفيات ومراكز التأهيل</li><li>تحكم دقيق في حرارة الماء ومداخل ميسّرة</li><li>تهوية وتصريف وتحكم لكل غرفة</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="#serviceRequest" data-service="سبا وجاكوزي">اطلب الخدمة</a></div></div>
+      <ul class="tick"><li>ساونا خشب وحجر ملحي</li><li>غرف بخار وحمام مغربي</li><li>جاكوزي ساخن وبارد</li><li>مسابح علاجية للمستشفيات ومراكز التأهيل</li><li>تحكم دقيق في حرارة الماء ومداخل ميسّرة</li><li>تهوية وتصريف وتحكم لكل غرفة</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="contact.html">اطلب الخدمة</a></div></div>
     </div>
     <div class="tab-panel" id="svc3">
       <img loading="lazy" decoding="async" src="assets/media/services/fountains-01-1004.webp" alt="النافورات والواجهات">
       <div><span class="eb">In Partnership with Oase</span><h3>المعالم المائية</h3>
       <p>نافورات وشلالات تصنع هوية المكان في الساحات والمولات والمكاتب والقصور، بمنظومة متكاملة من المضخات والفوهات والإضاءة والتحكم</p>
-      <ul class="tick"><li>نافورات راقصة للمجمعات والساحات</li><li>ستائر وجدران مائية</li><li>شلالات وبرك زينة</li><li>مضخات وفوهات وإضاءة وتحكم متكامل</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="#serviceRequest" data-service="النافورات والواجهات">اطلب الخدمة</a></div></div>
+      <ul class="tick"><li>نافورات راقصة للمجمعات والساحات</li><li>ستائر وجدران مائية</li><li>شلالات وبرك زينة</li><li>مضخات وفوهات وإضاءة وتحكم متكامل</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="contact.html">اطلب الخدمة</a></div></div>
     </div>
     <div class="tab-panel" id="svc4">
       <img loading="lazy" decoding="async" src="assets/media/services/olympic-pools-01-1018.webp" alt="المسابح العامة والصيانة">
       <div><span class="eb">Government &amp; Sports</span><h3>المشاريع الكبرى والرعاية</h3>
       <p>مسابح أولمبية للتدريب والبطولات طوال العام، وحدائق ألعاب مائية مصممة لأوقات الذروة، وعقود صيانة دورية وترميم تحافظ على جودة الماء والمعدات لسنوات</p>
-      <ul class="tick"><li>مسابح أولمبية بمقاسات ومعالجة دولية</li><li>حدائق ألعاب مائية مع Polin Waterparks</li><li>زحاليق ومناطق رذاذ وأحواض أمواج</li><li>زيارات تنظيف وفحص مياه مجدولة</li><li>صيانة الفلاتر والمضخات والجرعات الكيميائية</li><li>ترميم وإصلاح وتحديث وقطع غيار</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="#serviceRequest" data-service="المسابح العامة والصيانة">اطلب الخدمة</a></div></div>
+      <ul class="tick"><li>مسابح أولمبية بمقاسات ومعالجة دولية</li><li>حدائق ألعاب مائية مع Polin Waterparks</li><li>زحاليق ومناطق رذاذ وأحواض أمواج</li><li>زيارات تنظيف وفحص مياه مجدولة</li><li>صيانة الفلاتر والمضخات والجرعات الكيميائية</li><li>ترميم وإصلاح وتحديث وقطع غيار</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="contact.html">اطلب الخدمة</a></div></div>
     </div>
   </div>
 
@@ -2177,30 +2228,15 @@ html[data-theme="dark"] .svc-request input,html[data-theme="dark"] .svc-request 
   <div id="specTabs">
     <div class="tab-panel active" id="sp1"><img loading="lazy" decoding="async" src="assets/media/services/hotel-pools-01-1408.webp" alt="إنشاء المسابح">
       <div><span class="eb">Construction</span><h3>إنشاء المسابح</h3>
-      <ul class="tick"><li>فندقية، تجارية، أولمبية، سكنية، داخلية وإنفينيتي، علاجية</li><li>التصميم والمخططات والتنسيق مع المعماري</li><li>الأعمال المدنية والإنشائية والعزل المائي</li><li>الترشيح والمضخات ومعالجة المياه</li><li>التسخين بالمضخات الحرارية والطاقة الشمسية</li><li>الكهرباء والإضاءة وأنظمة التحكم</li><li>التبليط والفسيفساء والتشطيبات</li><li>الاختبار والموازنة والتشغيل والتسليم</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="#serviceRequest" data-service="إنشاء المسابح">اطلب الخدمة</a></div></div></div>
+      <ul class="tick"><li>فندقية، تجارية، أولمبية، سكنية، داخلية وإنفينيتي، علاجية</li><li>التصميم والمخططات والتنسيق مع المعماري</li><li>الأعمال المدنية والإنشائية والعزل المائي</li><li>الترشيح والمضخات ومعالجة المياه</li><li>التسخين بالمضخات الحرارية والطاقة الشمسية</li><li>الكهرباء والإضاءة وأنظمة التحكم</li><li>التبليط والفسيفساء والتشطيبات</li><li>الاختبار والموازنة والتشغيل والتسليم</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="contact.html">اطلب الخدمة</a></div></div></div>
     <div class="tab-panel" id="sp2"><img loading="lazy" decoding="async" src="assets/media/services/maintenance-01-aquazain.webp" alt="ترميم المسابح">
       <div><span class="eb">Renovation</span><h3>ترميم المسابح وإصلاحها</h3>
-      <ul class="tick"><li>نعالج التسربات وتشقق البلاط وضعف العزل</li><li>نعالج المياه العكرة وارتفاع تكلفة الطاقة والكيماويات</li><li>نعالج المعدات القديمة المتعطلة أو المزعجة</li><li>معاينة الهيكل والتشطيبات والمعدات</li><li>عرض بنطاق عمل واضح وخيارات للتطوير</li><li>تنفيذ الإصلاحات والتشطيبات والمعدات</li><li>اختبار التسرب والضغط وجودة المياه</li><li>عقد صيانة دورية اختياري</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="#serviceRequest" data-service="ترميم المسابح وإصلاحها">اطلب الخدمة</a></div></div></div>
+      <ul class="tick"><li>نعالج التسربات وتشقق البلاط وضعف العزل</li><li>نعالج المياه العكرة وارتفاع تكلفة الطاقة والكيماويات</li><li>نعالج المعدات القديمة المتعطلة أو المزعجة</li><li>معاينة الهيكل والتشطيبات والمعدات</li><li>عرض بنطاق عمل واضح وخيارات للتطوير</li><li>تنفيذ الإصلاحات والتشطيبات والمعدات</li><li>اختبار التسرب والضغط وجودة المياه</li><li>عقد صيانة دورية اختياري</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="contact.html">اطلب الخدمة</a></div></div></div>
     <div class="tab-panel" id="sp3"><img loading="lazy" decoding="async" src="assets/media/services/engineering-hydraulics-01-1600.webp" alt="عقود صيانة المسابح">
       <div><span class="eb">Maintenance</span><h3>عقود صيانة المسابح</h3>
-      <ul class="tick"><li>تنظيف السطح والجدران والأرضية</li><li>فحص المياه وضبط توازن الكيماويات</li><li>تنظيف الفلاتر وغسلها العكسي</li><li>فحص المضخات والتسخين وأنظمة الجرعات</li><li>فحص الإضاءة وأنظمة التحكم</li><li>الإبلاغ المبكر عن الأعطال وقطع الغيار</li><li>تشمل الجاكوزي والساونا والبخار والنافورات</li><li>مقترحات تحديث موفرة للطاقة</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="#serviceRequest" data-service="عقود صيانة المسابح">اطلب الخدمة</a></div></div></div>
+      <ul class="tick"><li>تنظيف السطح والجدران والأرضية</li><li>فحص المياه وضبط توازن الكيماويات</li><li>تنظيف الفلاتر وغسلها العكسي</li><li>فحص المضخات والتسخين وأنظمة الجرعات</li><li>فحص الإضاءة وأنظمة التحكم</li><li>الإبلاغ المبكر عن الأعطال وقطع الغيار</li><li>تشمل الجاكوزي والساونا والبخار والنافورات</li><li>مقترحات تحديث موفرة للطاقة</li></ul><div class="btn-center"><a class="btn btn-outline svc-request-btn" href="contact.html">اطلب الخدمة</a></div></div></div>
   </div>
 
-  <div class="svc-request reveal" id="serviceRequest">
-    <h3>اطلب الخدمة</h3>
-    <p>اختر الخدمة وضيف بياناتك، ونرجع لك بقراءة أولية</p>
-    <form id="serviceRequestForm">
-      <div class="sr-grid">
-        <div class="fld"><label>الاسم <b>*</b></label><input id="srName" required autocomplete="name"></div>
-        <div class="fld"><label>الجوال <b>*</b></label><input id="srPhone" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></div>
-        <div class="fld"><label>البريد الإلكتروني <b>*</b></label><input id="srEmail" type="email" required autocomplete="email"></div>
-        <div class="fld"><label>اختر الخدمة</label><select id="srService">
-          <option>هندسة المياه</option><option>سبا وجاكوزي</option><option>النافورات والواجهات</option><option>المسابح العامة والصيانة</option><option>إنشاء المسابح</option><option>ترميم المسابح وإصلاحها</option><option>عقود صيانة المسابح</option>
-        </select></div>
-      </div>
-      <button class="btn btn-primary" type="submit">ضيف بياناتك</button>
-    </form>
-  </div>
 </div></section>
 
 <section id="projects" class="alt"><div class="wrap">
@@ -3122,29 +3158,5 @@ window.addEventListener('resize',f,{passive:true});
 f();})();
 </script>
 
-<script>
-/* اطلب الخدمة: preselect the service, then fill data on the services page */
-(function(){
-  document.querySelectorAll('.svc-request-btn').forEach(function(a){
-    a.addEventListener('click',function(){
-      var sel=document.getElementById('srService');
-      if(sel&&a.dataset.service)sel.value=a.dataset.service;
-    });
-  });
-  var q=new URLSearchParams(location.search).get('service');
-  var sel=document.getElementById('srService');
-  if(q&&sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===q||sel.options[i].text===q){sel.selectedIndex=i;break;}}}
-  var form=document.getElementById('serviceRequestForm');
-  if(form)form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var en=window.__lang==='en';
-    var svc=document.getElementById('srService').value;
-    var msg=en?('Hello Aqua Zain\nService request: '+svc+'\nName: '+document.getElementById('srName').value+'\nMobile: '+document.getElementById('srPhone').value+'\nEmail: '+document.getElementById('srEmail').value)
-              :('مرحباً أكوا زين\nطلب خدمة: '+svc+'\nالاسم: '+document.getElementById('srName').value+'\nالجوال: '+document.getElementById('srPhone').value+'\nالبريد الإلكتروني: '+document.getElementById('srEmail').value);
-    try{fetch('api/submit.php',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({type:'contact',name:document.getElementById('srName').value,phone:document.getElementById('srPhone').value,email:document.getElementById('srEmail').value,details:'طلب خدمة: '+svc,lang:en?'en':'ar',meta:{source:'service-request',service:svc}})}).catch(function(){});}catch(err){}
-    open('https://wa.me/966547141752?text='+encodeURIComponent(msg),'_blank');
-  });
-})();
-</script>
 </body>
 </html>
