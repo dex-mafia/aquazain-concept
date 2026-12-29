@@ -1137,6 +1137,15 @@ header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .head .eb::before,.head .eb::after,.tab-panel .eb::before,.tab-panel .eb::after{flex-basis:22px}
 }
 </style>
+<style>
+/* ===== Contact info cards: height fits content, no giant empty space ===== */
+#contact .card.step{height:auto!important;min-height:0!important;padding:22px 24px!important}
+#contact .card.step h3{margin:0 0 6px!important}
+#contact .card.step p{margin:0!important;line-height:1.7}
+@media(max-width:760px){
+  #contact .card.step{padding:18px 20px!important}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
