@@ -1473,6 +1473,44 @@ input:focus,select:focus,textarea:focus{outline:none!important}
 @media(max-width:760px){.lb-nav{width:46px;height:46px;font-size:28px}.lb-prev{inset-inline-start:8px}.lb-next{inset-inline-end:8px}.lightbox img{max-width:94vw}}
 @media(prefers-reduced-motion:reduce){.lightbox img{transition:none}}
 </style>
+<style>
+/* ===== Header alignment: logo, nav, search, burger and language on one centre line ===== */
+header .header-in{align-items:center}
+header .logo{display:flex;align-items:center;justify-content:center;line-height:0}
+header .header-tools{display:flex;align-items:center}
+header .search-btn,header .burger,header .lang{box-sizing:border-box;flex:0 0 auto;margin:0}
+header .search-btn,header .burger{align-items:center;justify-content:center}
+header .lang{align-items:center}
+header .lang a{box-sizing:border-box;align-items:center;justify-content:center;line-height:1}
+@media(min-width:1021px){
+  header .header-in{height:92px;gap:20px}
+  header .logo,header .logo img,header .header-tools,header .search-btn,header .burger,header .lang{height:48px!important}
+  header .logo img{width:auto}
+  header nav.main{align-items:center;align-self:center}
+  header .header-tools{gap:10px}
+  header .search-btn{padding:0 16px}
+  header .burger{width:48px}
+  header .lang{padding:3px}
+  header .lang a{height:40px;min-height:40px;padding:0 12px}
+}
+@media(max-width:1020px){
+  header .wrap{padding:0 16px}
+  header .header-in{height:72px;gap:8px}
+  header .logo,header .logo img,header .header-tools,header .search-btn,header .burger,header .lang{height:44px!important}
+  header .logo img{width:auto}
+  header .header-tools{gap:8px}
+  header .search-btn,header .burger{width:44px;padding:0}
+  header .lang{padding:3px}
+  header .lang a{width:36px;height:36px;min-height:36px;padding:0}
+}
+@media(max-width:430px){
+  header .wrap{padding:0 14px}
+  header .logo,header .logo img,header .header-tools,header .search-btn,header .burger,header .lang{height:42px!important}
+  header .header-tools{gap:7px}
+  header .search-btn,header .burger{width:42px}
+  header .lang a{width:34px;height:34px;min-height:34px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
