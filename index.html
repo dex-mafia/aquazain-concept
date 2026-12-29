@@ -1691,8 +1691,8 @@ section.hero#top{background-color:#E8DCC4;background-image:url("data:image/jpeg;
 section.hero#top .hero-bg{background:transparent}
 .hero .eb,.hero h1,.hero p,.hero-btns,.hero-services .hs-item{animation:none!important;opacity:1!important;transform:none!important}
 .md-main::after{content:none!important}
-.md-main{gap:10px!important}
-.md-main::before{content:""!important;display:block!important;flex:0 0 auto;width:18px;height:18px;background:url("assets/brand/symbol-color.svg") center/contain no-repeat}
+.md-main{gap:0!important}
+.md-main::before{content:none!important;display:none!important}
 /* Values accordion: smooth open/close, no jump */
 #about .value-more{opacity:0;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1),opacity .45s ease}
 #about .value-row.open .value-more{opacity:1}
@@ -1702,6 +1702,27 @@ section.hero#top .hero-bg{background:transparent}
 @media(prefers-reduced-motion:reduce){#about .value-more,#about .value-more-inner,#about .value-plus{transition:none}}
 .reveal{transition-duration:.75s!important}
 .rv-panels.in .tab-panel.active>*{animation-duration:.7s!important}
+</style>
+<style>
+/* ===== Desktop-site width (950-1020): keep the computer menu visible =====
+   The main nav was hidden at <=1020 and replaced by the burger, so opening
+   the desktop site at 980 looked like the header menu had been removed.
+   Show the same 8 items in the same order, compact, no symbol before items.
+   Below 950 the burger stays, so nothing gets squeezed or clipped. */
+@media(min-width:950px) and (max-width:1020px){
+  header .wrap{padding:0 16px}
+  header .header-in{height:84px;gap:12px}
+  header nav.main{display:flex!important;align-items:center;gap:11px;font-size:12.5px;font-weight:600;white-space:nowrap;flex:0 1 auto}
+  html[dir="ltr"] header nav.main{gap:9px;font-size:11.5px}
+  header nav.main a{padding:8px 1px}
+  header .burger{display:none!important}
+  header .logo,header .logo img{height:42px!important}
+  header .header-tools{gap:8px}
+  header .search-btn{width:44px;height:44px!important;padding:0}
+  header .search-btn .hide-sm{display:none!important}
+  header .lang{height:44px!important;padding:3px}
+  header .lang a{height:36px;min-height:36px;padding:0 8px;gap:5px}
+}
 </style>
 </head>
 <body>
