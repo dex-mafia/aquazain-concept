@@ -1269,12 +1269,14 @@ html[dir="ltr"] #about .value-more p{padding:0 6px 26px 76px}
 #contactForm input,#contactForm textarea{border:1.5px solid #E4D9C4;border-radius:14px;padding:15px 18px;background:#fff;color:#2E333B;width:100%;font-family:inherit;font-size:16px}
 #contactForm input:focus,#contactForm textarea:focus{outline:none;border-color:#1ABC9C;box-shadow:0 0 0 4px rgba(26,188,156,.18)}
 #contactForm textarea{height:110px;resize:vertical}
-.consent{display:flex;gap:10px;align-items:flex-start;color:#6B7280;margin:4px 0 22px;line-height:1.7}
-.consent input{width:20px;height:20px;margin-top:4px;accent-color:#F28C28;flex:0 0 auto}
+.consent{display:flex;gap:10px;align-items:flex-start;color:#6B7280;margin:4px 0 22px;line-height:1.7;text-align:start}
+.consent input{width:20px!important;height:20px;margin-top:4px;padding:0!important;accent-color:#F28C28;flex:0 0 20px}
+.consent span{flex:1 1 auto;min-width:0}
 .send-btn{width:100%;justify-content:center;background:#F28C28;color:#2E333B;border-radius:999px;padding:16px 28px;font-size:18px;font-weight:700}
 .send-btn:hover{background:#1ABC9C;color:#fff}
 .wa-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;border:1.5px solid #E4D9C4;border-radius:18px;padding:18px 24px;background:#fff;color:#2E333B;font-weight:600}
-.wa-card .num{font-family:'IBM Plex Mono',monospace;direction:ltr}
+.wa-card .num{font-family:'IBM Plex Mono',monospace;direction:ltr;white-space:nowrap}
+.wa-card>span:first-child{white-space:nowrap}
 .wa-card svg{color:#1ABC9C;flex:0 0 auto}
 .first-step{margin-top:56px;background:#2E333B;border-radius:28px;padding:18px}
 .first-step-in{background:#F7F3EC;border-radius:22px;padding:44px 48px;text-align:center}
@@ -1308,6 +1310,9 @@ footer{background:#2E333B!important;border-top:0!important;color:#E8DCC4;padding
   #teamCar .person .card-body h3{font-size:15.5px}
   #teamCar .person .card-body p{font-size:13px}
   .contact-shell{padding:30px 22px;border-radius:24px}
+  .wa-card{gap:10px;padding:16px 16px;font-size:15px}
+  .wa-card .num{font-size:15px;letter-spacing:-.2px}
+  .wa-card svg{width:24px;height:24px}
   .contact-shell h2{font-size:30px}
   .first-step{padding:12px;border-radius:24px}
   .first-step-in{padding:32px 22px;border-radius:18px}
