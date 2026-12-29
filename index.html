@@ -1417,6 +1417,41 @@ body.menu-open .md-group:nth-child(8){animation-delay:.47s}
   #team .card.cert h3{font-size:15px}
 }
 </style>
+<style>
+/* ===== Full scan fixes: invisible film heading/tab, WA float side, EN logo squeeze, ISO order, footer/team/visit mobile ===== */
+.dark h2,#film.dark h2{color:#fff!important}
+.film-tabs button.active{background:#F28C28!important;border-color:#F28C28!important;color:#2E333B!important}
+.wa-float{left:22px!important;right:auto!important}
+header .logo{flex:0 0 auto}
+.header-tools{flex:0 0 auto}
+html[dir="ltr"] nav.main{gap:17px;font-size:13px}
+.stat .lbl.mono{direction:ltr;unicode-bidi:isolate}
+@media(max-width:760px){
+  .wa-float{left:16px!important;right:auto!important}
+  .eb{font-size:10.5px;letter-spacing:.17em;white-space:nowrap}
+  .stat .lbl{font-size:13px;line-height:1.6}
+  .foot-grid{grid-template-columns:1fr!important;gap:26px!important}
+  .foot-links{grid-template-columns:1fr 1fr!important;gap:4px 20px!important}
+  .foot-links a{white-space:nowrap}
+  #teamCar .person:last-child{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
+  #visitForm .btn{width:100%;justify-content:center}
+}
+.md-logo{flex:0 0 auto!important}
+.md-head{gap:8px!important;padding:18px 16px 14px!important}
+.md-logo{padding:7px 12px!important}
+.md-logo img{height:34px!important}
+.md-lang{font-size:13.5px!important;flex:0 0 auto}
+.md-lang a{padding:7px 9px!important;white-space:nowrap}
+.md-close{width:40px!important;height:40px!important;flex:0 0 auto}
+@media(min-width:1021px){
+  header .wrap{max-width:1400px;padding:0 32px}
+  html[dir="ltr"] .header-in{gap:16px}
+  html[dir="ltr"] .logo img{height:56px}
+  html[dir="ltr"] nav.main{gap:15px;font-size:12.5px}
+  html[dir="ltr"] .search-btn{padding:0 14px}
+  html[dir="ltr"] .lang a{padding:8px 11px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
