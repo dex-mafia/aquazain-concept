@@ -1535,6 +1535,38 @@ body.menu-open .md-group{animation:none}
 body.menu-open .wa-float{opacity:0;pointer-events:none;animation:none}
 @media(prefers-reduced-motion:reduce){.mobile-drawer,.mobile-backdrop{transition:none}}
 </style>
+<style>
+/* ===== Mobile menu: flat design from the reference image, Aqua Zain identity ===== */
+.mobile-drawer{background:linear-gradient(172deg,#FFFDF8 0%,#F7F3EC 55%,#EFE7D8 100%);font-family:'IBM Plex Sans Arabic',sans-serif}
+html[dir="ltr"] .mobile-drawer{font-family:'Inter','IBM Plex Sans Arabic',sans-serif}
+.mobile-drawer::after{opacity:0}
+.md-head{border-bottom:0;padding:20px 22px 10px}
+.md-logo{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.md-lang{background:transparent;border:0;border-radius:0;padding:0}
+.md-lang a{color:#6B7280}
+.md-lang a[aria-current]{background:transparent;color:#2E333B;font-weight:700}
+.md-lang .md-sep{display:inline;color:#C9B183}
+.md-close{background:transparent;border:0;box-shadow:none;color:#2E333B}
+.md-close:hover{background:transparent;color:#F28C28}
+.md-nav{padding:10px 26px 16px}
+.md-group{background:transparent;border:0;border-radius:0;box-shadow:none;margin:0;padding:18px 2px 20px;border-bottom:1px solid #E8DCC4}
+.md-group:last-child{border-bottom:0}
+.md-main{font-size:20px;font-weight:800;color:#2E333B;padding:2px 0 10px;gap:12px}
+html[dir="ltr"] .md-main{font-family:'Outfit','Inter',sans-serif}
+.md-main::before{width:26px;height:3px;border-radius:99px;background:linear-gradient(90deg,#1ABC9C,#F28C28)}
+.md-main::after{color:#F28C28;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.14em}
+.md-sub{border-top:0;padding-top:2px;gap:2px}
+.md-sub a{display:flex;align-items:center;gap:10px;padding:7px 0;padding-inline-start:4px;font-size:16px;font-weight:700;color:#2E333B}
+.md-sub a::before{content:"";position:static;flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#1ABC9C;transform:none}
+.md-sub a::after{content:"\2192";margin-inline-start:auto;color:#F28C28;font-size:15px;font-weight:600;line-height:1}
+.md-sub a:hover{color:#F28C28;transform:none}
+.md-sub a.md-sub2{padding-inline-start:26px;font-size:15px;font-weight:500;color:#6B7280}
+.md-sub a.md-sub2::before{width:6px;height:6px;background:#F28C28}
+.md-foot{border-top:0;background:transparent;padding:14px 26px max(26px,env(safe-area-inset-bottom))}
+.md-foot .btn{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:16px 28px;font-size:17px;font-weight:800;background:#F28C28;color:#2E333B;box-shadow:0 14px 30px rgba(242,140,40,.30)}
+.md-foot .btn::after{content:"\2192";font-size:17px;line-height:1}
+.md-foot .btn:hover{background:#1ABC9C;color:#fff}
+</style>
 </head>
 <body>
 <header><div class="wrap header-in">
