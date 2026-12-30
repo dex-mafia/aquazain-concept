@@ -3290,20 +3290,22 @@ html:not([data-theme="dark"]) .hero .eb{color:#8F4B07!important}
 html:not([data-theme="dark"]) footer .eb,html:not([data-theme="dark"]) .stats-band .eb,html:not([data-theme="dark"]) #film.dark .eb{color:#F28C28!important}
 </style>
 <style id="hero-desktop-crop-2026-12-31">
-/* Desktop hero crop: shorter than full screen, palm/villa/waterfall kept in frame. Mobile untouched. */
+/* Desktop hero v2 2026-12-31: taller again (82svh felt too short), image lowered so the sea
+   horizon + pool water show on every desktop size, title clear of palm leaves. Mobile untouched. */
 @media(min-width:1024px){
-  section.hero{min-height:min(82svh,780px)}
-  section.hero .wrap{padding-top:96px;padding-bottom:28px}
-  section.hero h1{margin-top:6svh!important}
+  section.hero{min-height:min(92svh,900px)}
+  section.hero .wrap{padding-top:96px;padding-bottom:32px}
+  section.hero h1{margin-top:7svh!important}
   section.hero .hero-btns{margin-top:24px!important}
-  section.hero .hero-copy{margin-inline-start:160px;max-width:720px}
-  .hero-bg{object-position:72% 30%}
-  html[dir="ltr"] .hero-bg{object-position:28% 30%}
+  section.hero .hero-copy{margin-inline-start:clamp(160px,12vw,260px);max-width:720px}
+  .hero-bg{object-position:68% 62%}
+  html[dir="ltr"] .hero-bg{object-position:32% 62%}
 }
 @media(min-width:1600px){
-  section.hero{min-height:min(80svh,820px)}
-  .hero-bg{object-position:72% 24%}
-  html[dir="ltr"] .hero-bg{object-position:28% 24%}
+  section.hero{min-height:min(94svh,980px)}
+  section.hero .hero-copy{margin-inline-start:clamp(220px,13vw,340px)}
+  .hero-bg{object-position:68% 60%}
+  html[dir="ltr"] .hero-bg{object-position:32% 60%}
 }
 </style>
 </body>
